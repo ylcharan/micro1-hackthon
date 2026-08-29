@@ -11,6 +11,6 @@ Record terminal + this repo. Do not show `.env`. Use `scripts/demo.sh` or the co
 | 3:00–3:40 | `uv run mergecite review --case 10-signature-drift --mode agent` | Hard case: pytest green, `examples/cli_quote.py` not updated. |
 | 3:40–4:20 | `results/example/comparison.md` | Same 12 cases. Baseline micro F1 0.957. Agent 1.000. Draft is the no-verifier ablation. |
 | 4:20–4:50 | `CHANGELOG.md` iteration 3 vs removed LLM-as-judge | Biggest keep: citation repair + dual evidence. Removed: scoring with a second model. |
-| 4:50–5:00 | `trajectories/example/INDEX.md` | Product traces are in-repo. Cursor construction trace is exported separately. |
+| 4:50–5:00 | `trajectories/example/INDEX.md` and `trajectories/construction/WALKTHROUGH.md` | Product traces and the Cursor construction trace are both in the repo. |
 
 If a live review is slow, cut to a completed trajectory JSON and scroll `draft_review` → `verify` → `final_review`.

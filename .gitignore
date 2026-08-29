@@ -13,6 +13,8 @@ trajectories/*.json
 !trajectories/.gitkeep
 !trajectories/example/
 !trajectories/example/**
+!trajectories/construction/
+!trajectories/construction/**
 results/latest/
 results/*.html
 !results/.gitkeep

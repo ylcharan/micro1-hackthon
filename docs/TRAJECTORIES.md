@@ -23,4 +23,4 @@ The index is `trajectories/example/INDEX.md`.
 
 ## 2. Construction agents (required by the hackathon)
 
-This repo was built with Cursor. Export the conversation / agent transcript that produced the code, prompts, gold set, and changelog. That trace is not written by `mergecite`.
+This repo was built with Cursor. The construction trace is `trajectories/construction/` (`WALKTHROUGH.md` plus the redacted jsonl). Re-export with `uv run python scripts/export_construction_trace.py`.

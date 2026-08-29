@@ -30,6 +30,6 @@ Record from `video/SHOTLIST.md`. Camera commands: `bash scripts/demo.sh`.
 ## 4. Agent trajectories
 
 - Product: `trajectories/example/` (baseline, draft, agent for the published eval)
-- Construction: export this Cursor conversation (coding-agent trace)
+- Construction: `trajectories/construction/` (this Cursor chat, redacted jsonl + walkthrough)
 
 Do not commit `.env`.
