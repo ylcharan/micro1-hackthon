@@ -1,0 +1,76 @@
+{
+  "run_id": "c34b3f0b81",
+  "mode": "baseline",
+  "case_id": "10-signature-drift",
+  "started_at": "2026-08-28T22:20:25.748805+00:00",
+  "verdict": "request_changes",
+  "n_findings": 1,
+  "events": [
+    {
+      "ts": "2026-08-28T22:20:25.748819+00:00",
+      "kind": "start",
+      "pr_summary": "Callers must pass the catalog percent so we can detect stale clients. Tests updated.",
+      "diff_chars": 1359,
+      "changed": [
+        "src/checkoutcore/checkout.py",
+        "tests/test_checkout.py"
+      ]
+    },
+    {
+      "ts": "2026-08-28T22:20:25.749088+00:00",
+      "kind": "agent_instructions",
+      "agent": "baseline",
+      "instructions": "You are a staff engineer reviewing a pull request on checkoutcore.\n\nYou receive ONLY a unified diff. You cannot read other files or run tests.\n\nRules:\n- Report merge-blocking defects only. Style, naming, and formatting are not findings.\n- If the diff looks like a pure rename or equivalent refactor, approve with an empty findings list.\n- Do not invent files, tests, or invariants you cannot see in the diff.\n- If you are unsure, say so in the summary rather than inventing a bug.\n\nReturn ONLY JSON with this shape:\n{\n  \"verdict\": \"approve\" | \"comment\" | \"request_changes\",\n  \"summary\": \"string\",\n  \"findings\": [\n    {\n      \"severity\": \"low\" | \"medium\" | \"high\" | \"critical\",\n      \"title\": \"string\",\n      \"body\": \"string\",\n      \"citations\": [\n        {\"path\": \"string\", \"start_line\": 1, \"end_line\": 1, \"quote\": \"verbatim snippet from the diff\"}\n      ]\n    }\n  ]\n}\n"
+    },
+    {
+      "ts": "2026-08-28T22:20:25.749146+00:00",
+      "kind": "llm_request",
+      "agent": "baseline",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a staff engineer reviewing a pull request on checkoutcore.\n\nYou receive ONLY a unified diff. You cannot read other files or run tests.\n\nRules:\n- Report merge-blocking defects only. Style, naming, and formatting are not findings.\n- If the diff looks like a pure rename or equivalent refactor, approve with an empty findings list.\n- Do not invent files, tests, or invariants you cannot see in the diff.\n- If you are unsure, say so in the summary rather than inventing a bug.\n\nReturn ONLY JSON with this shape:\n{\n  \"verdict\": \"approve\" | \"comment\" | \"request_changes\",\n  \"summary\": \"string\",\n  \"findings\": [\n    {\n      \"severity\": \"low\" | \"medium\" | \"high\" | \"critical\",\n      \"title\": \"string\",\n      \"body\": \"string\",\n      \"citations\": [\n        {\"path\": \"string\", \"start_line\": 1, \"end_line\": 1, \"quote\": \"verbatim snippet from the diff\"}\n      ]\n    }\n  ]\n}\n"
+        },
+        {
+          "role": "user",
+          "content": "Case 10-signature-drift\n\nUnified diff:\n--- a/src/checkoutcore/checkout.py\n+++ b/src/checkoutcore/checkout.py\n@@ -33,11 +33,13 @@\n             raise CurrencyMismatch(f\"{item.unit_price.currency} vs {self.currency}\")\n         self.items.append(item)\n \n-    def apply_coupon(self, code: str) -> None:\n+    def apply_coupon(self, code: str, *, percent) -> None:\n         if code in self.coupons:\n             raise CheckoutError(\"coupon already applied\")\n         if code not in COUPONS:\n             raise CheckoutError(f\"unknown coupon {code}\")\n+        if percent != COUPONS[code]:\n+            raise CheckoutError(\"percent does not match catalog\")\n         self.coupons.append(code)\n \n     def quote(self) -> Quote:\n\n--- a/tests/test_checkout.py\n+++ b/tests/test_checkout.py\n@@ -15,7 +15,7 @@\n \n def test_tax_after_discount():\n     s = _session()\n-    s.apply_coupon(\"SAVE10\")\n+    s.apply_coupon(\"SAVE10\", percent=Decimal(\"0.10\"))\n     q = s.quote()\n     # subtotal 20, 10% off -> 18 taxable, 8% tax -> 1.44, total 19.44\n     assert q.subtotal.amount == Decimal(\"20.00\")\n@@ -26,9 +26,9 @@\n \n def test_coupon_once():\n     s = _session()\n-    s.apply_coupon(\"SAVE10\")\n+    s.apply_coupon(\"SAVE10\", percent=Decimal(\"0.10\"))\n     with pytest.raises(CheckoutError):\n-        s.apply_coupon(\"SAVE10\")\n+        s.apply_coupon(\"SAVE10\", percent=Decimal(\"0.10\"))\n \n \n def test_quantity_rejected_at_line():\n"
+        }
+      ]
+    },
+    {
+      "ts": "2026-08-28T22:20:29.356775+00:00",
+      "kind": "llm_response",
+      "agent": "baseline",
+      "content": "{\n  \"verdict\": \"request_changes\",\n  \"summary\": \"The new parameter 'percent' in the apply_coupon method is not validated for type, which could lead to runtime errors if an invalid type is passed.\",\n  \"findings\": [\n    {\n      \"severity\": \"medium\",\n      \"title\": \"Missing Type Validation for 'percent' Parameter\",\n      \"body\": \"The 'percent' parameter in the apply_coupon method should have type validation to ensure it is of the expected type (e.g., Decimal). This can prevent potential runtime errors if an invalid type is passed.\",\n      \"citations\": [\n        {\n          \"path\": \"src/checkoutcore/checkout.py\",\n          \"start_line\": 34,\n          \"end_line\": 34,\n          \"quote\": \"def apply_coupon(self, code: str, *, percent) -> None:\"\n        }\n      ]\n    }\n  ]\n}"
+    },
+    {
+      "ts": "2026-08-28T22:20:29.357016+00:00",
+      "kind": "review",
+      "review": {
+        "verdict": "request_changes",
+        "summary": "The new parameter 'percent' in the apply_coupon method is not validated for type, which could lead to runtime errors if an invalid type is passed.",
+        "findings": [
+          {
+            "severity": "medium",
+            "title": "Missing Type Validation for 'percent' Parameter",
+            "body": "The 'percent' parameter in the apply_coupon method should have type validation to ensure it is of the expected type (e.g., Decimal). This can prevent potential runtime errors if an invalid type is passed.",
+            "citations": [
+              {
+                "path": "src/checkoutcore/checkout.py",
+                "start_line": 34,
+                "end_line": 34,
+                "quote": "def apply_coupon(self, code: str, *, percent) -> None:"
+              }
+            ],
+            "test_nodeid": null,
+            "dropped": false,
+            "drop_reason": null
+          }
+        ],
+        "dropped_findings": [],
+        "mode": "baseline",
+        "case_id": "10-signature-drift"
+      }
+    }
+  ]
+}

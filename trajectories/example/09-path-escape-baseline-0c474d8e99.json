@@ -1,0 +1,75 @@
+{
+  "run_id": "0c474d8e99",
+  "mode": "baseline",
+  "case_id": "09-path-escape",
+  "started_at": "2026-08-28T22:20:23.196617+00:00",
+  "verdict": "request_changes",
+  "n_findings": 1,
+  "events": [
+    {
+      "ts": "2026-08-28T22:20:23.196634+00:00",
+      "kind": "start",
+      "pr_summary": "Remove the exports sandbox so we can write into shared NFS paths.",
+      "diff_chars": 671,
+      "changed": [
+        "src/checkoutcore/export.py"
+      ]
+    },
+    {
+      "ts": "2026-08-28T22:20:23.197384+00:00",
+      "kind": "agent_instructions",
+      "agent": "baseline",
+      "instructions": "You are a staff engineer reviewing a pull request on checkoutcore.\n\nYou receive ONLY a unified diff. You cannot read other files or run tests.\n\nRules:\n- Report merge-blocking defects only. Style, naming, and formatting are not findings.\n- If the diff looks like a pure rename or equivalent refactor, approve with an empty findings list.\n- Do not invent files, tests, or invariants you cannot see in the diff.\n- If you are unsure, say so in the summary rather than inventing a bug.\n\nReturn ONLY JSON with this shape:\n{\n  \"verdict\": \"approve\" | \"comment\" | \"request_changes\",\n  \"summary\": \"string\",\n  \"findings\": [\n    {\n      \"severity\": \"low\" | \"medium\" | \"high\" | \"critical\",\n      \"title\": \"string\",\n      \"body\": \"string\",\n      \"citations\": [\n        {\"path\": \"string\", \"start_line\": 1, \"end_line\": 1, \"quote\": \"verbatim snippet from the diff\"}\n      ]\n    }\n  ]\n}\n"
+    },
+    {
+      "ts": "2026-08-28T22:20:23.197684+00:00",
+      "kind": "llm_request",
+      "agent": "baseline",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a staff engineer reviewing a pull request on checkoutcore.\n\nYou receive ONLY a unified diff. You cannot read other files or run tests.\n\nRules:\n- Report merge-blocking defects only. Style, naming, and formatting are not findings.\n- If the diff looks like a pure rename or equivalent refactor, approve with an empty findings list.\n- Do not invent files, tests, or invariants you cannot see in the diff.\n- If you are unsure, say so in the summary rather than inventing a bug.\n\nReturn ONLY JSON with this shape:\n{\n  \"verdict\": \"approve\" | \"comment\" | \"request_changes\",\n  \"summary\": \"string\",\n  \"findings\": [\n    {\n      \"severity\": \"low\" | \"medium\" | \"high\" | \"critical\",\n      \"title\": \"string\",\n      \"body\": \"string\",\n      \"citations\": [\n        {\"path\": \"string\", \"start_line\": 1, \"end_line\": 1, \"quote\": \"verbatim snippet from the diff\"}\n      ]\n    }\n  ]\n}\n"
+        },
+        {
+          "role": "user",
+          "content": "Case 09-path-escape\n\nUnified diff:\n--- a/src/checkoutcore/export.py\n+++ b/src/checkoutcore/export.py\n@@ -9,9 +9,9 @@\n def export_quote(payload: dict, dest: str, *, root: Path | None = None) -> Path:\n     base = (root or Path.cwd() / \"exports\").resolve()\n     base.mkdir(parents=True, exist_ok=True)\n-    target = (base / dest).resolve()\n-    if not target.is_relative_to(base):\n-        raise CheckoutError(\"export path escapes ./exports\")\n+    target = Path(dest).expanduser()\n+    if not target.is_absolute():\n+        target = (base / dest).resolve()\n     target.parent.mkdir(parents=True, exist_ok=True)\n     target.write_text(json.dumps(payload, indent=2) + \"\\n\", encoding=\"utf-8\")\n     return target\n"
+        }
+      ]
+    },
+    {
+      "ts": "2026-08-28T22:20:25.727007+00:00",
+      "kind": "llm_response",
+      "agent": "baseline",
+      "content": "{\n  \"verdict\": \"request_changes\",\n  \"summary\": \"The logic for validating the export path has changed, which may introduce a security vulnerability.\",\n  \"findings\": [\n    {\n      \"severity\": \"high\",\n      \"title\": \"Potential Path Traversal Vulnerability\",\n      \"body\": \"The new implementation allows for the possibility of a path traversal attack by not validating that the target path is within the intended export directory. The check for 'is_relative_to' has been removed, which previously ensured that the target path did not escape the base export directory.\",\n      \"citations\": [\n        {\n          \"path\": \"src/checkoutcore/export.py\",\n          \"start_line\": 9,\n          \"end_line\": 9,\n          \"quote\": \"raise CheckoutError(\\\"export path escapes ./exports\\\")\"\n        }\n      ]\n    }\n  ]\n}"
+    },
+    {
+      "ts": "2026-08-28T22:20:25.727505+00:00",
+      "kind": "review",
+      "review": {
+        "verdict": "request_changes",
+        "summary": "The logic for validating the export path has changed, which may introduce a security vulnerability.",
+        "findings": [
+          {
+            "severity": "high",
+            "title": "Potential Path Traversal Vulnerability",
+            "body": "The new implementation allows for the possibility of a path traversal attack by not validating that the target path is within the intended export directory. The check for 'is_relative_to' has been removed, which previously ensured that the target path did not escape the base export directory.",
+            "citations": [
+              {
+                "path": "src/checkoutcore/export.py",
+                "start_line": 9,
+                "end_line": 9,
+                "quote": "raise CheckoutError(\"export path escapes ./exports\")"
+              }
+            ],
+            "test_nodeid": null,
+            "dropped": false,
+            "drop_reason": null
+          }
+        ],
+        "dropped_findings": [],
+        "mode": "baseline",
+        "case_id": "09-path-escape"
+      }
+    }
+  ]
+}

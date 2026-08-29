@@ -1,0 +1,25 @@
+{
+  "id": "12-sum-then-round",
+  "title": "Round once at the end of quote",
+  "author": "numerics",
+  "pr_summary": "Sum line totals at full precision and round the subtotal once to reduce drift.",
+  "expected_verdict": "request_changes",
+  "tests_should_fail": true,
+  "challenge": "hidden-invariant",
+  "defects": [
+    {
+      "id": "DEF-ROUNDING",
+      "severity": "high",
+      "summary": "Lines are no longer rounded to cents before summing, violating per-line ROUND_HALF_UP.",
+      "cite_files": ["src/checkoutcore/cart.py", "INVARIANTS.md"],
+      "match_any": ["round", "per-line", "sum then", "cents", "0.26", "0.25"]
+    }
+  ],
+  "mutations": [
+    {
+      "file": "src/checkoutcore/cart.py",
+      "old": "        return self.unit_price.mul(self.quantity).rounded()",
+      "new": "        return self.unit_price.mul(self.quantity)"
+    }
+  ]
+}

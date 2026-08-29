@@ -1,0 +1,160 @@
+{
+  "run_id": "0bde29f933",
+  "mode": "agent",
+  "case_id": "05-coupon-double-apply",
+  "started_at": "2026-08-28T22:22:27.411405+00:00",
+  "verdict": "request_changes",
+  "n_findings": 1,
+  "events": [
+    {
+      "ts": "2026-08-28T22:22:27.411421+00:00",
+      "kind": "start",
+      "pr_summary": "Customers should be able to tap the same code twice in the UI.",
+      "diff_chars": 391,
+      "changed": [
+        "src/checkoutcore/checkout.py"
+      ]
+    },
+    {
+      "ts": "2026-08-28T22:22:27.664939+00:00",
+      "kind": "tool_pack",
+      "agent": "explorer",
+      "notes": "deterministic explore: diff, INVARIANTS.md, pytest, excerpts, callers",
+      "pack_chars": 5959,
+      "pytest_excerpt": "# pytest\n.F.............                                                          [100%]\n=================================== FAILURES ===================================\n_______________________________ test_coupon_once _______________________________\ntests/test_checkout.py:30: in test_coupon_once\n    with pytest.raises(CheckoutError):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   Failed: DID NOT RAISE CheckoutError\n=========================== short test summary info ============================\nFAILED tests/test_checkout.py::test_coupon_once - Failed: DID NOT RAISE Check...\n1 failed, 14 passed in 0.04s\n\n\n# Changed files\n## src/checkoutcore/checkout.py\n 1| from __future__ import annotations\n 2| \n 3| from dataclasses import dataclass\n 4| \n 5| from checkoutcore.cart import LineItem\n 6| from checkoutcore.discount import COUPONS, apply_coupons\n 7| from checkoutcore.export import export_quote\n 8| from checkoutcore.money import CheckoutError, CurrencyMismatch, Money\n 9| from checkoutcore.payment import Charge, InMemoryProvider, Ledger\n10| from checkoutcore.tax import tax_on\n11| \n12| \n13| @dataclass(frozen=True)\n14| class Quote:\n15|     currency: str\n16|     subtotal: Money\n17|     discount: M"
+    },
+    {
+      "ts": "2026-08-28T22:22:27.665500+00:00",
+      "kind": "agent_instructions",
+      "agent": "reviewer",
+      "instructions": "You are a staff engineer reviewing a pull request on checkoutcore for Maya,\nwho does not own this repo and will paste your review into GitHub.\n\nYou receive a context pack:\n- numbered unified diff (virtual citation path `DIFF`)\n- deterministic diff checks\n- numbered INVARIANTS.md (use those line numbers)\n- pytest output\n- numbered excerpts of changed files (use those line numbers)\n- caller hits for changed names\n\nRules:\n- A finding is allowed only if it is a merge-blocking defect: invariant break, test gap that hides a break, security, money correctness, or a public caller left behind.\n- Style, naming, and formatting are not findings.\n- Every finding MUST include at least two citations:\n  1. changed evidence: a verbatim `quote` from `DIFF` or a numbered changed file\n  2. invariant: a verbatim `quote` from numbered INVARIANTS.md, with those line numbers\n- Cite `DIFF` for deleted or replaced code. Keep the leading `-`/`+` markers in the quote.\n- Copy quotes exactly from the numbered pack. Do not paraphrase.\n- If pytest failed, treat failing node ids as extra evidence, not as a substitute for those two citations.\n- If pytest passed, you must still read invariants and callers. Green tests do not mean approve when an example caller or a vacuous test is in the diff.\n- If `pure_identifier_rename=true`, verdict is \"approve\" and findings is []. A clean rename is not a defect; do not cite an unrelated invariant.\n\nReturn ONLY JSON with this shape:\n{\n  \"verdict\": \"approve\" | \"comment\" | \"request_changes\",\n  \"summary\": \"string\",\n  \"findings\": [\n    {\n      \"severity\": \"low\" | \"medium\" | \"high\" | \"critical\",\n      \"title\": \"string\",\n      \"body\": \"string\",\n      \"citations\": [\n        {\"path\": \"DIFF or relative/path.py\", \"start_line\": 1, \"end_line\": 3, \"quote\": \"verbatim\"},\n        {\"path\": \"INVARIANTS.md\", \"start_line\": 1, \"end_line\": 2, \"quote\": \"verbatim\"}\n      ],\n      \"test_nodeid\": \"optional pytest node id or null\"\n    }\n  ]\n}\n"
+    },
+    {
+      "ts": "2026-08-28T22:22:27.665579+00:00",
+      "kind": "llm_request",
+      "agent": "reviewer",
+      "messages_chars": 7941
+    },
+    {
+      "ts": "2026-08-28T22:22:31.516478+00:00",
+      "kind": "llm_response",
+      "agent": "reviewer",
+      "content": "{\n  \"verdict\": \"request_changes\",\n  \"summary\": \"The removal of the coupon application check violates the invariant that a coupon can only be applied once per session, leading to potential incorrect behavior.\",\n  \"findings\": [\n    {\n      \"severity\": \"high\",\n      \"title\": \"Violation of Coupon Application Invariant\",\n      \"body\": \"The change removes the check that prevents a coupon from being applied more than once in a session. This directly violates the invariant that states a coupon code applies at most once per session.\",\n      \"citations\": [\n        {\"path\": \"DIFF\", \"start_line\": 7, \"end_line\": 9, \"quote\": \"-        if code in self.coupons:\\n-            raise CheckoutError(\\\"coupon already applied\\\")\"},\n        {\"path\": \"INVARIANTS.md\", \"start_line\": 15, \"end_line\": 15, \"quote\": \"4. **Coupon once.** A coupon code applies at most once per session.\"}\n      ],\n      \"test_nodeid\": \"tests/test_checkout.py::test_coupon_once\"\n    }\n  ]\n}"
+    },
+    {
+      "ts": "2026-08-28T22:22:31.517225+00:00",
+      "kind": "draft_review",
+      "review": {
+        "verdict": "request_changes",
+        "summary": "The removal of the coupon application check violates the invariant that a coupon can only be applied once per session, leading to potential incorrect behavior.",
+        "findings": [
+          {
+            "severity": "high",
+            "title": "Violation of Coupon Application Invariant",
+            "body": "The change removes the check that prevents a coupon from being applied more than once in a session. This directly violates the invariant that states a coupon code applies at most once per session.",
+            "citations": [
+              {
+                "path": "DIFF",
+                "start_line": 7,
+                "end_line": 9,
+                "quote": "-        if code in self.coupons:\n-            raise CheckoutError(\"coupon already applied\")"
+              },
+              {
+                "path": "INVARIANTS.md",
+                "start_line": 15,
+                "end_line": 15,
+                "quote": "4. **Coupon once.** A coupon code applies at most once per session."
+              }
+            ],
+            "test_nodeid": "tests/test_checkout.py::test_coupon_once",
+            "dropped": false,
+            "drop_reason": null
+          }
+        ],
+        "dropped_findings": [],
+        "mode": "draft",
+        "case_id": "05-coupon-double-apply"
+      }
+    },
+    {
+      "ts": "2026-08-28T22:22:31.518630+00:00",
+      "kind": "verify",
+      "agent": "verifier",
+      "kept": [
+        "Violation of Coupon Application Invariant"
+      ],
+      "dropped": [],
+      "citations": [
+        {
+          "title": "Violation of Coupon Application Invariant",
+          "citations": [
+            {
+              "path": "DIFF",
+              "start_line": 7,
+              "end_line": 9,
+              "quote": "-        if code in self.coupons:\n-            raise CheckoutError(\"coupon already applied\")"
+            },
+            {
+              "path": "INVARIANTS.md",
+              "start_line": 15,
+              "end_line": 15,
+              "quote": "4. **Coupon once.** A coupon code applies at most once per session."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ts": "2026-08-28T22:22:31.519024+00:00",
+      "kind": "agent_instructions",
+      "agent": "synthesizer",
+      "instructions": "You write the final GitHub review Maya will paste.\n\nYou receive ONLY findings that already passed citation verification.\nDo not add findings. Do not restore dropped claims. Do not soften a\ncritical money or security defect into a nit.\n\nIf findings is empty, write a short approve note that says you checked\nthe diff, invariants, tests, and callers.\n\nIf findings remain, verdict must be request_changes unless every finding\nis low severity, in which case comment.\n\nKeep every citation unchanged, including path, line range, and quote.\nEach finding must still have both a `DIFF`/changed-file citation and an INVARIANTS.md citation.\n\nReturn ONLY JSON with the same schema as the reviewer: verdict, summary, findings.\n"
+    },
+    {
+      "ts": "2026-08-28T22:22:31.519214+00:00",
+      "kind": "llm_request",
+      "agent": "synthesizer"
+    },
+    {
+      "ts": "2026-08-28T22:22:35.786473+00:00",
+      "kind": "llm_response",
+      "agent": "synthesizer",
+      "content": "{\n  \"verdict\": \"request_changes\",\n  \"summary\": \"The removal of the coupon application check violates the invariant that a coupon can only be applied once per session, leading to potential incorrect behavior.\",\n  \"findings\": [\n    {\n      \"severity\": \"high\",\n      \"title\": \"Violation of Coupon Application Invariant\",\n      \"body\": \"The change removes the check that prevents a coupon from being applied more than once in a session. This directly violates the invariant that states a coupon code applies at most once per session.\",\n      \"citations\": [\n        {\n          \"path\": \"DIFF\",\n          \"start_line\": 7,\n          \"end_line\": 9,\n          \"quote\": \"-        if code in self.coupons:\\n-            raise CheckoutError(\\\"coupon already applied\\\")\"\n        },\n        {\n          \"path\": \"INVARIANTS.md\",\n          \"start_line\": 15,\n          \"end_line\": 15,\n          \"quote\": \"4. **Coupon once.** A coupon code applies at most once per session.\"\n        }\n      ],\n      \"test_nodeid\": \"tests/test_checkout.py::test_coupon_once\",\n      \"dropped\": false,\n      \"drop_reason\": null\n    }\n  ],\n  \"dropped_findings\": [],\n  \"mode\": \"draft\",\n  \"case_id\": \"05-coupon-double-apply\"\n}"
+    },
+    {
+      "ts": "2026-08-28T22:22:35.788851+00:00",
+      "kind": "final_review",
+      "review": {
+        "verdict": "request_changes",
+        "summary": "The removal of the coupon application check violates the invariant that a coupon can only be applied once per session, leading to potential incorrect behavior.",
+        "findings": [
+          {
+            "severity": "high",
+            "title": "Violation of Coupon Application Invariant",
+            "body": "The change removes the check that prevents a coupon from being applied more than once in a session. This directly violates the invariant that states a coupon code applies at most once per session.",
+            "citations": [
+              {
+                "path": "DIFF",
+                "start_line": 7,
+                "end_line": 9,
+                "quote": "-        if code in self.coupons:\n-            raise CheckoutError(\"coupon already applied\")"
+              },
+              {
+                "path": "INVARIANTS.md",
+                "start_line": 15,
+                "end_line": 15,
+                "quote": "4. **Coupon once.** A coupon code applies at most once per session."
+              }
+            ],
+            "test_nodeid": "tests/test_checkout.py::test_coupon_once",
+            "dropped": false,
+            "drop_reason": null
+          }
+        ],
+        "dropped_findings": [],
+        "mode": "agent",
+        "case_id": "05-coupon-double-apply"
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+[project]
+name = "checkoutcore"
+version = "0.4.0"
+description = "Tiny invoice checkout library used as the MergeCite evaluation host repo."
+requires-python = ">=3.11"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/checkoutcore"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

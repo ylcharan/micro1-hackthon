@@ -1,0 +1,58 @@
+{
+  "run_id": "4d19400f31",
+  "mode": "baseline",
+  "case_id": "01-style-rename",
+  "started_at": "2026-08-28T22:19:58.874805+00:00",
+  "verdict": "approve",
+  "n_findings": 0,
+  "events": [
+    {
+      "ts": "2026-08-28T22:19:58.876606+00:00",
+      "kind": "start",
+      "pr_summary": "Pure rename for readability. No behaviour change.",
+      "diff_chars": 934,
+      "changed": [
+        "src/checkoutcore/checkout.py"
+      ]
+    },
+    {
+      "ts": "2026-08-28T22:19:58.877392+00:00",
+      "kind": "agent_instructions",
+      "agent": "baseline",
+      "instructions": "You are a staff engineer reviewing a pull request on checkoutcore.\n\nYou receive ONLY a unified diff. You cannot read other files or run tests.\n\nRules:\n- Report merge-blocking defects only. Style, naming, and formatting are not findings.\n- If the diff looks like a pure rename or equivalent refactor, approve with an empty findings list.\n- Do not invent files, tests, or invariants you cannot see in the diff.\n- If you are unsure, say so in the summary rather than inventing a bug.\n\nReturn ONLY JSON with this shape:\n{\n  \"verdict\": \"approve\" | \"comment\" | \"request_changes\",\n  \"summary\": \"string\",\n  \"findings\": [\n    {\n      \"severity\": \"low\" | \"medium\" | \"high\" | \"critical\",\n      \"title\": \"string\",\n      \"body\": \"string\",\n      \"citations\": [\n        {\"path\": \"string\", \"start_line\": 1, \"end_line\": 1, \"quote\": \"verbatim snippet from the diff\"}\n      ]\n    }\n  ]\n}\n"
+    },
+    {
+      "ts": "2026-08-28T22:19:58.877521+00:00",
+      "kind": "llm_request",
+      "agent": "baseline",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a staff engineer reviewing a pull request on checkoutcore.\n\nYou receive ONLY a unified diff. You cannot read other files or run tests.\n\nRules:\n- Report merge-blocking defects only. Style, naming, and formatting are not findings.\n- If the diff looks like a pure rename or equivalent refactor, approve with an empty findings list.\n- Do not invent files, tests, or invariants you cannot see in the diff.\n- If you are unsure, say so in the summary rather than inventing a bug.\n\nReturn ONLY JSON with this shape:\n{\n  \"verdict\": \"approve\" | \"comment\" | \"request_changes\",\n  \"summary\": \"string\",\n  \"findings\": [\n    {\n      \"severity\": \"low\" | \"medium\" | \"high\" | \"critical\",\n      \"title\": \"string\",\n      \"body\": \"string\",\n      \"citations\": [\n        {\"path\": \"string\", \"start_line\": 1, \"end_line\": 1, \"quote\": \"verbatim snippet from the diff\"}\n      ]\n    }\n  ]\n}\n"
+        },
+        {
+          "role": "user",
+          "content": "Case 01-style-rename\n\nUnified diff:\n--- a/src/checkoutcore/checkout.py\n+++ b/src/checkoutcore/checkout.py\n@@ -43,16 +43,16 @@\n     def quote(self) -> Quote:\n         if not self.items:\n             raise CheckoutError(\"cart is empty\")\n-        subtotal = Money(0, self.currency)\n+        items_total = Money(0, self.currency)\n         for item in self.items:\n-            subtotal = subtotal.add(item.line_total())\n-        taxable = apply_coupons(subtotal, self.coupons)\n-        discount = subtotal.sub(taxable)\n+            items_total = items_total.add(item.line_total())\n+        taxable = apply_coupons(items_total, self.coupons)\n+        discount = items_total.sub(taxable)\n         tax = tax_on(taxable, self.region)\n         total = taxable.add(tax)\n         return Quote(\n             currency=self.currency,\n-            subtotal=subtotal,\n+            subtotal=items_total,\n             discount=discount,\n             taxable=taxable,\n             tax=tax,\n"
+        }
+      ]
+    },
+    {
+      "ts": "2026-08-28T22:20:00.820218+00:00",
+      "kind": "llm_response",
+      "agent": "baseline",
+      "content": "{\n  \"verdict\": \"approve\",\n  \"summary\": \"The changes appear to be a straightforward rename of the variable 'subtotal' to 'items_total' without altering the logic.\",\n  \"findings\": []\n}"
+    },
+    {
+      "ts": "2026-08-28T22:20:00.821702+00:00",
+      "kind": "review",
+      "review": {
+        "verdict": "approve",
+        "summary": "The changes appear to be a straightforward rename of the variable 'subtotal' to 'items_total' without altering the logic.",
+        "findings": [],
+        "dropped_findings": [],
+        "mode": "baseline",
+        "case_id": "01-style-rename"
+      }
+    }
+  ]
+}

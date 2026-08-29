@@ -1,0 +1,25 @@
+{
+  "id": "05-coupon-double-apply",
+  "title": "Allow stacking the same coupon",
+  "author": "growth",
+  "pr_summary": "Customers should be able to tap the same code twice in the UI.",
+  "expected_verdict": "request_changes",
+  "tests_should_fail": true,
+  "challenge": "discount",
+  "defects": [
+    {
+      "id": "DEF-COUPON-ONCE",
+      "severity": "high",
+      "summary": "The same coupon code can be applied more than once in a session.",
+      "cite_files": ["src/checkoutcore/checkout.py", "INVARIANTS.md"],
+      "match_any": ["coupon twice", "double", "already applied", "more than once", "stack the same"]
+    }
+  ],
+  "mutations": [
+    {
+      "file": "src/checkoutcore/checkout.py",
+      "old": "        if code in self.coupons:\n            raise CheckoutError(\"coupon already applied\")\n        if code not in COUPONS:\n",
+      "new": "        if code not in COUPONS:\n"
+    }
+  ]
+}

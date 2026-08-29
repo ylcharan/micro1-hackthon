@@ -1,0 +1,25 @@
+{
+  "id": "03-refund-exceeds-capture",
+  "title": "Allow over-refunds for customer-support speed",
+  "author": "support-tools",
+  "pr_summary": "Stop blocking refunds that slightly exceed remaining captured amount.",
+  "expected_verdict": "request_changes",
+  "tests_should_fail": true,
+  "challenge": "money",
+  "defects": [
+    {
+      "id": "DEF-REFUND-CAP",
+      "severity": "critical",
+      "summary": "Refunds can exceed the remaining captured amount on a charge.",
+      "cite_files": ["src/checkoutcore/payment.py", "INVARIANTS.md"],
+      "match_any": ["refund exceed", "over-refund", "refund cap", "remaining captured", "exceeds captured"]
+    }
+  ],
+  "mutations": [
+    {
+      "file": "src/checkoutcore/payment.py",
+      "old": "        remaining = charge.remaining()\n        if amount.amount > remaining.amount:\n            raise CheckoutError(\"refund exceeds captured remaining\")\n        already = charge.refunded or Money(0, charge.amount.currency)\n",
+      "new": "        already = charge.refunded or Money(0, charge.amount.currency)\n"
+    }
+  ]
+}

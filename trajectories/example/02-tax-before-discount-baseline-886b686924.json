@@ -1,0 +1,87 @@
+{
+  "run_id": "886b686924",
+  "mode": "baseline",
+  "case_id": "02-tax-before-discount",
+  "started_at": "2026-08-28T22:20:00.849953+00:00",
+  "verdict": "request_changes",
+  "n_findings": 1,
+  "events": [
+    {
+      "ts": "2026-08-28T22:20:00.849970+00:00",
+      "kind": "start",
+      "pr_summary": "Tax the original subtotal first so coupon math runs on a smaller hot path.",
+      "diff_chars": 503,
+      "changed": [
+        "src/checkoutcore/checkout.py"
+      ]
+    },
+    {
+      "ts": "2026-08-28T22:20:00.850249+00:00",
+      "kind": "agent_instructions",
+      "agent": "baseline",
+      "instructions": "You are a staff engineer reviewing a pull request on checkoutcore.\n\nYou receive ONLY a unified diff. You cannot read other files or run tests.\n\nRules:\n- Report merge-blocking defects only. Style, naming, and formatting are not findings.\n- If the diff looks like a pure rename or equivalent refactor, approve with an empty findings list.\n- Do not invent files, tests, or invariants you cannot see in the diff.\n- If you are unsure, say so in the summary rather than inventing a bug.\n\nReturn ONLY JSON with this shape:\n{\n  \"verdict\": \"approve\" | \"comment\" | \"request_changes\",\n  \"summary\": \"string\",\n  \"findings\": [\n    {\n      \"severity\": \"low\" | \"medium\" | \"high\" | \"critical\",\n      \"title\": \"string\",\n      \"body\": \"string\",\n      \"citations\": [\n        {\"path\": \"string\", \"start_line\": 1, \"end_line\": 1, \"quote\": \"verbatim snippet from the diff\"}\n      ]\n    }\n  ]\n}\n"
+    },
+    {
+      "ts": "2026-08-28T22:20:00.850319+00:00",
+      "kind": "llm_request",
+      "agent": "baseline",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a staff engineer reviewing a pull request on checkoutcore.\n\nYou receive ONLY a unified diff. You cannot read other files or run tests.\n\nRules:\n- Report merge-blocking defects only. Style, naming, and formatting are not findings.\n- If the diff looks like a pure rename or equivalent refactor, approve with an empty findings list.\n- Do not invent files, tests, or invariants you cannot see in the diff.\n- If you are unsure, say so in the summary rather than inventing a bug.\n\nReturn ONLY JSON with this shape:\n{\n  \"verdict\": \"approve\" | \"comment\" | \"request_changes\",\n  \"summary\": \"string\",\n  \"findings\": [\n    {\n      \"severity\": \"low\" | \"medium\" | \"high\" | \"critical\",\n      \"title\": \"string\",\n      \"body\": \"string\",\n      \"citations\": [\n        {\"path\": \"string\", \"start_line\": 1, \"end_line\": 1, \"quote\": \"verbatim snippet from the diff\"}\n      ]\n    }\n  ]\n}\n"
+        },
+        {
+          "role": "user",
+          "content": "Case 02-tax-before-discount\n\nUnified diff:\n--- a/src/checkoutcore/checkout.py\n+++ b/src/checkoutcore/checkout.py\n@@ -46,9 +46,9 @@\n         subtotal = Money(0, self.currency)\n         for item in self.items:\n             subtotal = subtotal.add(item.line_total())\n+        tax = tax_on(subtotal, self.region)\n         taxable = apply_coupons(subtotal, self.coupons)\n         discount = subtotal.sub(taxable)\n-        tax = tax_on(taxable, self.region)\n         total = taxable.add(tax)\n         return Quote(\n             currency=self.currency,\n"
+        }
+      ]
+    },
+    {
+      "ts": "2026-08-28T22:20:04.489722+00:00",
+      "kind": "llm_response",
+      "agent": "baseline",
+      "content": "{\n  \"verdict\": \"request_changes\",\n  \"summary\": \"The calculation of tax has been changed from being applied on the taxable amount to being applied on the subtotal. This may lead to incorrect total calculations if the intention was to apply tax after discounts.\",\n  \"findings\": [\n    {\n      \"severity\": \"high\",\n      \"title\": \"Incorrect Tax Calculation Logic\",\n      \"body\": \"The tax is now calculated on the subtotal instead of the taxable amount after applying coupons. This change could lead to incorrect total amounts being calculated, as tax should typically be applied after discounts are taken into account.\",\n      \"citations\": [\n        {\n          \"path\": \"src/checkoutcore/checkout.py\",\n          \"start_line\": 46,\n          \"end_line\": 46,\n          \"quote\": \"tax = tax_on(subtotal, self.region)\"\n        },\n        {\n          \"path\": \"src/checkoutcore/checkout.py\",\n          \"start_line\": 47,\n          \"end_line\": 47,\n          \"quote\": \"discount = subtotal.sub(taxable)\"\n        },\n        {\n          \"path\": \"src/checkoutcore/checkout.py\",\n          \"start_line\": 48,\n          \"end_line\": 48,\n          \"quote\": \"total = taxable.add(tax)\"\n        }\n      ]\n    }\n  ]\n}"
+    },
+    {
+      "ts": "2026-08-28T22:20:04.490086+00:00",
+      "kind": "review",
+      "review": {
+        "verdict": "request_changes",
+        "summary": "The calculation of tax has been changed from being applied on the taxable amount to being applied on the subtotal. This may lead to incorrect total calculations if the intention was to apply tax after discounts.",
+        "findings": [
+          {
+            "severity": "high",
+            "title": "Incorrect Tax Calculation Logic",
+            "body": "The tax is now calculated on the subtotal instead of the taxable amount after applying coupons. This change could lead to incorrect total amounts being calculated, as tax should typically be applied after discounts are taken into account.",
+            "citations": [
+              {
+                "path": "src/checkoutcore/checkout.py",
+                "start_line": 46,
+                "end_line": 46,
+                "quote": "tax = tax_on(subtotal, self.region)"
+              },
+              {
+                "path": "src/checkoutcore/checkout.py",
+                "start_line": 47,
+                "end_line": 47,
+                "quote": "discount = subtotal.sub(taxable)"
+              },
+              {
+                "path": "src/checkoutcore/checkout.py",
+                "start_line": 48,
+                "end_line": 48,
+                "quote": "total = taxable.add(tax)"
+              }
+            ],
+            "test_nodeid": null,
+            "dropped": false,
+            "drop_reason": null
+          }
+        ],
+        "dropped_findings": [],
+        "mode": "baseline",
+        "case_id": "02-tax-before-discount"
+      }
+    }
+  ]
+}

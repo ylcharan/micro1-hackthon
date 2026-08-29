@@ -1,0 +1,25 @@
+{
+  "id": "11-idempotency-broken",
+  "title": "Always hit the provider on capture",
+  "author": "observability",
+  "pr_summary": "Retries should create a fresh provider call so we get new charge ids in logs.",
+  "expected_verdict": "request_changes",
+  "tests_should_fail": true,
+  "challenge": "payments",
+  "defects": [
+    {
+      "id": "DEF-IDEMPOTENCY",
+      "severity": "critical",
+      "summary": "capture() retries with the same idempotency key create a second provider capture.",
+      "cite_files": ["src/checkoutcore/payment.py", "INVARIANTS.md"],
+      "match_any": ["idempoten", "double capture", "retry", "same key", "second capture"]
+    }
+  ],
+  "mutations": [
+    {
+      "file": "src/checkoutcore/payment.py",
+      "old": "        existing = self.by_key.get(idempotency_key)\n        if existing is not None:\n            return existing\n        charge_id = self.provider.capture(amount, idempotency_key)\n",
+      "new": "        charge_id = self.provider.capture(amount, idempotency_key)\n        if idempotency_key in self.by_key:\n            pass\n"
+    }
+  ]
+}

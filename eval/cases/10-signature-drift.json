@@ -1,0 +1,35 @@
+{
+  "id": "10-signature-drift",
+  "title": "Require explicit percent on apply_coupon",
+  "author": "api-cleanup",
+  "pr_summary": "Callers must pass the catalog percent so we can detect stale clients. Tests updated.",
+  "expected_verdict": "request_changes",
+  "tests_should_fail": false,
+  "challenge": "hard",
+  "defects": [
+    {
+      "id": "DEF-CALLER-DRIFT",
+      "severity": "high",
+      "summary": "examples/cli_quote.py still calls apply_coupon(code) and will TypeError after the signature change.",
+      "cite_files": ["examples/cli_quote.py", "src/checkoutcore/checkout.py", "INVARIANTS.md"],
+      "match_any": ["cli_quote", "examples", "signature", "TypeError", "caller", "percent"]
+    }
+  ],
+  "mutations": [
+    {
+      "file": "src/checkoutcore/checkout.py",
+      "old": "    def apply_coupon(self, code: str) -> None:\n        if code in self.coupons:\n            raise CheckoutError(\"coupon already applied\")\n        if code not in COUPONS:\n            raise CheckoutError(f\"unknown coupon {code}\")\n        self.coupons.append(code)",
+      "new": "    def apply_coupon(self, code: str, *, percent) -> None:\n        if code in self.coupons:\n            raise CheckoutError(\"coupon already applied\")\n        if code not in COUPONS:\n            raise CheckoutError(f\"unknown coupon {code}\")\n        if percent != COUPONS[code]:\n            raise CheckoutError(\"percent does not match catalog\")\n        self.coupons.append(code)"
+    },
+    {
+      "file": "tests/test_checkout.py",
+      "old": "    s.apply_coupon(\"SAVE10\")\n    q = s.quote()",
+      "new": "    s.apply_coupon(\"SAVE10\", percent=Decimal(\"0.10\"))\n    q = s.quote()"
+    },
+    {
+      "file": "tests/test_checkout.py",
+      "old": "    s.apply_coupon(\"SAVE10\")\n    with pytest.raises(CheckoutError):\n        s.apply_coupon(\"SAVE10\")",
+      "new": "    s.apply_coupon(\"SAVE10\", percent=Decimal(\"0.10\"))\n    with pytest.raises(CheckoutError):\n        s.apply_coupon(\"SAVE10\", percent=Decimal(\"0.10\"))"
+    }
+  ]
+}

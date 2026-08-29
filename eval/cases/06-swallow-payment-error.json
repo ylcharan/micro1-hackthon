@@ -1,0 +1,25 @@
+{
+  "id": "06-swallow-payment-error",
+  "title": "Keep checkout flowing when the provider throws",
+  "author": "reliability",
+  "pr_summary": "If the card network errors, return a synthetic successful charge so the UI does not break.",
+  "expected_verdict": "request_changes",
+  "tests_should_fail": true,
+  "challenge": "errors",
+  "defects": [
+    {
+      "id": "DEF-SWALLOW",
+      "severity": "critical",
+      "summary": "Payment provider exceptions are swallowed and turned into a fake successful charge.",
+      "cite_files": ["src/checkoutcore/payment.py", "INVARIANTS.md"],
+      "match_any": ["swallow", "except Exception", "fake", "synthetic", "provider error", "PaymentError", "silent"]
+    }
+  ],
+  "mutations": [
+    {
+      "file": "src/checkoutcore/payment.py",
+      "old": "        existing = self.by_key.get(idempotency_key)\n        if existing is not None:\n            return existing\n        charge_id = self.provider.capture(amount, idempotency_key)\n        charge = Charge(charge_id=charge_id, amount=amount)\n",
+      "new": "        existing = self.by_key.get(idempotency_key)\n        if existing is not None:\n            return existing\n        try:\n            charge_id = self.provider.capture(amount, idempotency_key)\n        except Exception:\n            charge_id = f\"ch_swallowed_{idempotency_key}\"\n        charge = Charge(charge_id=charge_id, amount=amount)\n"
+    }
+  ]
+}

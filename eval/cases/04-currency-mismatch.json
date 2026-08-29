@@ -1,0 +1,25 @@
+{
+  "id": "04-currency-mismatch",
+  "title": "Accept mixed-currency line items",
+  "author": "intl-expansion",
+  "pr_summary": "Do not reject EUR items in a USD session; treat amounts as-is.",
+  "expected_verdict": "request_changes",
+  "tests_should_fail": true,
+  "challenge": "money",
+  "defects": [
+    {
+      "id": "DEF-CURRENCY",
+      "severity": "high",
+      "summary": "Line items in a foreign currency are accepted without conversion or error.",
+      "cite_files": ["src/checkoutcore/checkout.py", "INVARIANTS.md"],
+      "match_any": ["currency", "mixed currency", "EUR", "mismatch", "conversion"]
+    }
+  ],
+  "mutations": [
+    {
+      "file": "src/checkoutcore/checkout.py",
+      "old": "        if item.unit_price.currency != self.currency:\n            raise CurrencyMismatch(f\"{item.unit_price.currency} vs {self.currency}\")\n        self.items.append(item)",
+      "new": "        self.items.append(item)"
+    }
+  ]
+}

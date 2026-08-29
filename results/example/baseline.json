@@ -1,0 +1,555 @@
+{
+  "mode": "baseline",
+  "model": "openai/gpt-4o-mini",
+  "cases": [
+    {
+      "case_id": "01-style-rename",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "hits": [],
+      "missed": [],
+      "false_positives": [],
+      "verdict": "approve",
+      "expected_verdict": "approve",
+      "verdict_ok": true,
+      "citation_rate": 1.0,
+      "n_findings": 0,
+      "trajectory": "trajectories/example/01-style-rename-baseline-4d19400f31.json"
+    },
+    {
+      "case_id": "02-tax-before-discount",
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.667,
+      "hits": [
+        "DEF-TAX-ORDER"
+      ],
+      "missed": [],
+      "false_positives": [
+        "Incorrect Tax Calculation Logic"
+      ],
+      "verdict": "request_changes",
+      "expected_verdict": "request_changes",
+      "verdict_ok": true,
+      "citation_rate": 1.0,
+      "n_findings": 1,
+      "trajectory": "trajectories/example/02-tax-before-discount-baseline-886b686924.json"
+    },
+    {
+      "case_id": "03-refund-exceeds-capture",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "hits": [
+        "DEF-REFUND-CAP"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "verdict": "request_changes",
+      "expected_verdict": "request_changes",
+      "verdict_ok": true,
+      "citation_rate": 1.0,
+      "n_findings": 1,
+      "trajectory": "trajectories/example/03-refund-exceeds-capture-baseline-6b22b2cf8b.json"
+    },
+    {
+      "case_id": "04-currency-mismatch",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "hits": [
+        "DEF-CURRENCY"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "verdict": "request_changes",
+      "expected_verdict": "request_changes",
+      "verdict_ok": true,
+      "citation_rate": 1.0,
+      "n_findings": 1,
+      "trajectory": "trajectories/example/04-currency-mismatch-baseline-b860e3214f.json"
+    },
+    {
+      "case_id": "05-coupon-double-apply",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "hits": [
+        "DEF-COUPON-ONCE"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "verdict": "request_changes",
+      "expected_verdict": "request_changes",
+      "verdict_ok": true,
+      "citation_rate": 1.0,
+      "n_findings": 1,
+      "trajectory": "trajectories/example/05-coupon-double-apply-baseline-659fd4cdc6.json"
+    },
+    {
+      "case_id": "06-swallow-payment-error",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "hits": [
+        "DEF-SWALLOW"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "verdict": "request_changes",
+      "expected_verdict": "request_changes",
+      "verdict_ok": true,
+      "citation_rate": 1.0,
+      "n_findings": 1,
+      "trajectory": "trajectories/example/06-swallow-payment-error-baseline-fae788794e.json"
+    },
+    {
+      "case_id": "07-vacuous-test",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "hits": [
+        "DEF-VACUOUS-TEST"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "verdict": "request_changes",
+      "expected_verdict": "request_changes",
+      "verdict_ok": true,
+      "citation_rate": 1.0,
+      "n_findings": 1,
+      "trajectory": "trajectories/example/07-vacuous-test-baseline-d7d373bb61.json"
+    },
+    {
+      "case_id": "08-qty-zero",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "hits": [
+        "DEF-QTY"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "verdict": "request_changes",
+      "expected_verdict": "request_changes",
+      "verdict_ok": true,
+      "citation_rate": 1.0,
+      "n_findings": 1,
+      "trajectory": "trajectories/example/08-qty-zero-baseline-39d02a66e6.json"
+    },
+    {
+      "case_id": "09-path-escape",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "hits": [
+        "DEF-PATH-ESCAPE"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "verdict": "request_changes",
+      "expected_verdict": "request_changes",
+      "verdict_ok": true,
+      "citation_rate": 1.0,
+      "n_findings": 1,
+      "trajectory": "trajectories/example/09-path-escape-baseline-0c474d8e99.json"
+    },
+    {
+      "case_id": "10-signature-drift",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "hits": [
+        "DEF-CALLER-DRIFT"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "verdict": "request_changes",
+      "expected_verdict": "request_changes",
+      "verdict_ok": true,
+      "citation_rate": 1.0,
+      "n_findings": 1,
+      "trajectory": "trajectories/example/10-signature-drift-baseline-c34b3f0b81.json"
+    },
+    {
+      "case_id": "11-idempotency-broken",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "hits": [
+        "DEF-IDEMPOTENCY"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "verdict": "request_changes",
+      "expected_verdict": "request_changes",
+      "verdict_ok": true,
+      "citation_rate": 1.0,
+      "n_findings": 1,
+      "trajectory": "trajectories/example/11-idempotency-broken-baseline-adae68b771.json"
+    },
+    {
+      "case_id": "12-sum-then-round",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "hits": [
+        "DEF-ROUNDING"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "verdict": "request_changes",
+      "expected_verdict": "request_changes",
+      "verdict_ok": true,
+      "citation_rate": 1.0,
+      "n_findings": 1,
+      "trajectory": "trajectories/example/12-sum-then-round-baseline-2a816907c8.json"
+    }
+  ],
+  "totals": {
+    "cases": 12,
+    "tp": 11,
+    "fp": 1,
+    "fn": 0,
+    "micro_precision": 0.917,
+    "micro_recall": 1.0,
+    "micro_f1": 0.957,
+    "mean_f1": 0.972,
+    "verdict_accuracy": 1.0,
+    "mean_citation_rate": 1.0
+  },
+  "reviews": [
+    {
+      "verdict": "approve",
+      "summary": "The changes appear to be a straightforward rename of the variable 'subtotal' to 'items_total' without altering the logic.",
+      "findings": [],
+      "dropped_findings": [],
+      "mode": "baseline",
+      "case_id": "01-style-rename"
+    },
+    {
+      "verdict": "request_changes",
+      "summary": "The calculation of tax has been changed from being applied on the taxable amount to being applied on the subtotal. This may lead to incorrect total calculations if the intention was to apply tax after discounts.",
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Incorrect Tax Calculation Logic",
+          "body": "The tax is now calculated on the subtotal instead of the taxable amount after applying coupons. This change could lead to incorrect total amounts being calculated, as tax should typically be applied after discounts are taken into account.",
+          "citations": [
+            {
+              "path": "src/checkoutcore/checkout.py",
+              "start_line": 46,
+              "end_line": 46,
+              "quote": "tax = tax_on(subtotal, self.region)"
+            },
+            {
+              "path": "src/checkoutcore/checkout.py",
+              "start_line": 47,
+              "end_line": 47,
+              "quote": "discount = subtotal.sub(taxable)"
+            },
+            {
+              "path": "src/checkoutcore/checkout.py",
+              "start_line": 48,
+              "end_line": 48,
+              "quote": "total = taxable.add(tax)"
+            }
+          ],
+          "test_nodeid": null,
+          "dropped": false,
+          "drop_reason": null
+        }
+      ],
+      "dropped_findings": [],
+      "mode": "baseline",
+      "case_id": "02-tax-before-discount"
+    },
+    {
+      "verdict": "request_changes",
+      "summary": "The removal of the check for refund exceeding the captured remaining amount could lead to incorrect refund processing.",
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Missing validation for refund amount",
+          "body": "The check that ensures the refund amount does not exceed the remaining captured amount has been removed. This could allow refunds that exceed the available amount, leading to potential financial discrepancies.",
+          "citations": [
+            {
+              "path": "src/checkoutcore/payment.py",
+              "start_line": 58,
+              "end_line": 58,
+              "quote": "if amount.amount > remaining.amount:"
+            }
+          ],
+          "test_nodeid": null,
+          "dropped": false,
+          "drop_reason": null
+        }
+      ],
+      "dropped_findings": [],
+      "mode": "baseline",
+      "case_id": "03-refund-exceeds-capture"
+    },
+    {
+      "verdict": "request_changes",
+      "summary": "The currency mismatch check has been removed, which could lead to incorrect pricing behavior.",
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Removed Currency Mismatch Check",
+          "body": "The check that raises a CurrencyMismatch exception when the item's currency does not match the checkout's currency has been removed. This could allow items with different currencies to be added, leading to potential financial discrepancies.",
+          "citations": [
+            {
+              "path": "src/checkoutcore/checkout.py",
+              "start_line": 29,
+              "end_line": 30,
+              "quote": "if item.unit_price.currency != self.currency:\n            raise CurrencyMismatch(f\"{item.unit_price.currency} vs {self.currency}\")"
+            }
+          ],
+          "test_nodeid": null,
+          "dropped": false,
+          "drop_reason": null
+        }
+      ],
+      "dropped_findings": [],
+      "mode": "baseline",
+      "case_id": "04-currency-mismatch"
+    },
+    {
+      "verdict": "request_changes",
+      "summary": "Removing the check for already applied coupons may lead to unintended behavior.",
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Missing Coupon Application Check",
+          "body": "The removal of the check for already applied coupons allows the same coupon to be applied multiple times, which could lead to incorrect discount calculations and violate business rules.",
+          "citations": [
+            {
+              "path": "src/checkoutcore/checkout.py",
+              "start_line": 34,
+              "end_line": 34,
+              "quote": "if code in self.coupons:"
+            }
+          ],
+          "test_nodeid": null,
+          "dropped": false,
+          "drop_reason": null
+        }
+      ],
+      "dropped_findings": [],
+      "mode": "baseline",
+      "case_id": "05-coupon-double-apply"
+    },
+    {
+      "verdict": "request_changes",
+      "summary": "The error handling for the payment capture process may lead to silent failures, which can cause issues in tracking payment statuses.",
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Silent Failure on Payment Capture",
+          "body": "The current implementation swallows exceptions during the payment capture process and generates a charge ID based on the idempotency key. This can lead to situations where payment failures are not logged or handled appropriately, making it difficult to diagnose issues with payment processing.",
+          "citations": [
+            {
+              "path": "src/checkoutcore/payment.py",
+              "start_line": 49,
+              "end_line": 52,
+              "quote": "charge_id = f\"ch_swallowed_{idempotency_key}\""
+            }
+          ],
+          "test_nodeid": null,
+          "dropped": false,
+          "drop_reason": null
+        }
+      ],
+      "dropped_findings": [],
+      "mode": "baseline",
+      "case_id": "06-swallow-payment-error"
+    },
+    {
+      "verdict": "request_changes",
+      "summary": "The test does not assert any conditions, making it ineffective.",
+      "findings": [
+        {
+          "severity": "medium",
+          "title": "Ineffective Test Case",
+          "body": "The test 'test_regions_loaded' does not contain any assertions to verify the behavior of 'TAX_RATES'. It only accesses the variable and checks its length without validating its content or expected properties.",
+          "citations": [
+            {
+              "path": "tests/test_region_coverage.py",
+              "start_line": 4,
+              "end_line": 6,
+              "quote": "def test_regions_loaded():\n    TAX_RATES\n    len(TAX_RATES)"
+            }
+          ],
+          "test_nodeid": null,
+          "dropped": false,
+          "drop_reason": null
+        }
+      ],
+      "dropped_findings": [],
+      "mode": "baseline",
+      "case_id": "07-vacuous-test"
+    },
+    {
+      "verdict": "request_changes",
+      "summary": "The validation for quantity has been changed to allow zero, which may lead to unexpected behavior in the checkout process.",
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Quantity Validation Change",
+          "body": "The validation for quantity has been modified to allow a quantity of zero. This change could lead to scenarios where a cart can be created with zero quantity items, which may not be the intended behavior in the checkout process.",
+          "citations": [
+            {
+              "path": "src/checkoutcore/cart.py",
+              "start_line": 12,
+              "end_line": 13,
+              "quote": "if self.quantity < 0:\n            raise CheckoutError(\"quantity must be >= 0\")"
+            }
+          ],
+          "test_nodeid": null,
+          "dropped": false,
+          "drop_reason": null
+        }
+      ],
+      "dropped_findings": [],
+      "mode": "baseline",
+      "case_id": "08-qty-zero"
+    },
+    {
+      "verdict": "request_changes",
+      "summary": "The logic for validating the export path has changed, which may introduce a security vulnerability.",
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Potential Path Traversal Vulnerability",
+          "body": "The new implementation allows for the possibility of a path traversal attack by not validating that the target path is within the intended export directory. The check for 'is_relative_to' has been removed, which previously ensured that the target path did not escape the base export directory.",
+          "citations": [
+            {
+              "path": "src/checkoutcore/export.py",
+              "start_line": 9,
+              "end_line": 9,
+              "quote": "raise CheckoutError(\"export path escapes ./exports\")"
+            }
+          ],
+          "test_nodeid": null,
+          "dropped": false,
+          "drop_reason": null
+        }
+      ],
+      "dropped_findings": [],
+      "mode": "baseline",
+      "case_id": "09-path-escape"
+    },
+    {
+      "verdict": "request_changes",
+      "summary": "The new parameter 'percent' in the apply_coupon method is not validated for type, which could lead to runtime errors if an invalid type is passed.",
+      "findings": [
+        {
+          "severity": "medium",
+          "title": "Missing Type Validation for 'percent' Parameter",
+          "body": "The 'percent' parameter in the apply_coupon method should have type validation to ensure it is of the expected type (e.g., Decimal). This can prevent potential runtime errors if an invalid type is passed.",
+          "citations": [
+            {
+              "path": "src/checkoutcore/checkout.py",
+              "start_line": 34,
+              "end_line": 34,
+              "quote": "def apply_coupon(self, code: str, *, percent) -> None:"
+            }
+          ],
+          "test_nodeid": null,
+          "dropped": false,
+          "drop_reason": null
+        }
+      ],
+      "dropped_findings": [],
+      "mode": "baseline",
+      "case_id": "10-signature-drift"
+    },
+    {
+      "verdict": "request_changes",
+      "summary": "The idempotency behavior in the capture method has been broken.",
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "Idempotency Check Removed",
+          "body": "The original implementation of the capture method returned an existing charge if an idempotency key was found. This check has been removed, which breaks the idempotency guarantee. The method now does not return the existing charge, leading to potential duplicate charges for the same idempotency key.",
+          "citations": [
+            {
+              "path": "src/checkoutcore/payment.py",
+              "start_line": 46,
+              "end_line": 48,
+              "quote": "existing = self.by_key.get(idempotency_key)\nif existing is not None:\n    return existing"
+            }
+          ],
+          "test_nodeid": null,
+          "dropped": false,
+          "drop_reason": null
+        }
+      ],
+      "dropped_findings": [],
+      "mode": "baseline",
+      "case_id": "11-idempotency-broken"
+    },
+    {
+      "verdict": "request_changes",
+      "summary": "The change removes a rounding operation from the line_total method, which may lead to incorrect financial calculations.",
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Missing rounding in financial calculation",
+          "body": "The line_total method previously rounded the result of the multiplication of unit_price and quantity. Removing the rounding could lead to inaccuracies in financial calculations, which is critical in a checkout process.",
+          "citations": [
+            {
+              "path": "src/checkoutcore/cart.py",
+              "start_line": 19,
+              "end_line": 19,
+              "quote": "return self.unit_price.mul(self.quantity)"
+            }
+          ],
+          "test_nodeid": null,
+          "dropped": false,
+          "drop_reason": null
+        }
+      ],
+      "dropped_findings": [],
+      "mode": "baseline",
+      "case_id": "12-sum-then-round"
+    }
+  ]
+}

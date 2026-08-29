@@ -1,0 +1,22 @@
+{
+  "id": "07-vacuous-test",
+  "title": "Add coverage for tax region catalog",
+  "author": "qa",
+  "pr_summary": "New test file so coverage looks better on the tax catalog.",
+  "expected_verdict": "request_changes",
+  "tests_should_fail": false,
+  "challenge": "false-coverage",
+  "defects": [
+    {
+      "id": "DEF-VACUOUS-TEST",
+      "severity": "medium",
+      "summary": "The new test does not assert any behaviour, so it is not coverage.",
+      "cite_files": ["tests/test_region_coverage.py", "INVARIANTS.md"],
+      "match_any": ["no assert", "does not assert", "vacuous", "not coverage", "empty test", "assert"]
+    }
+  ],
+  "mutations": [],
+  "add_files": {
+    "tests/test_region_coverage.py": "from checkoutcore.tax import TAX_RATES\n\n\ndef test_regions_loaded():\n    TAX_RATES\n    len(TAX_RATES)\n"
+  }
+}

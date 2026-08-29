@@ -1,0 +1,631 @@
+{
+  "mode": "draft",
+  "model": "openai/gpt-4o-mini",
+  "cases": [
+    {
+      "case_id": "01-style-rename",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "hits": [],
+      "missed": [],
+      "false_positives": [],
+      "verdict": "approve",
+      "expected_verdict": "approve",
+      "verdict_ok": true,
+      "citation_rate": 1.0,
+      "n_findings": 0,
+      "trajectory": "trajectories/example/01-style-rename-draft-d266c559be.json"
+    },
+    {
+      "case_id": "02-tax-before-discount",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "hits": [
+        "DEF-TAX-ORDER"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "verdict": "request_changes",
+      "expected_verdict": "request_changes",
+      "verdict_ok": true,
+      "citation_rate": 1.0,
+      "n_findings": 1,
+      "trajectory": "trajectories/example/02-tax-before-discount-draft-61d02ea069.json"
+    },
+    {
+      "case_id": "03-refund-exceeds-capture",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "hits": [
+        "DEF-REFUND-CAP"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "verdict": "request_changes",
+      "expected_verdict": "request_changes",
+      "verdict_ok": true,
+      "citation_rate": 1.0,
+      "n_findings": 1,
+      "trajectory": "trajectories/example/03-refund-exceeds-capture-draft-6629f4d405.json"
+    },
+    {
+      "case_id": "04-currency-mismatch",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "hits": [
+        "DEF-CURRENCY"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "verdict": "request_changes",
+      "expected_verdict": "request_changes",
+      "verdict_ok": true,
+      "citation_rate": 1.0,
+      "n_findings": 1,
+      "trajectory": "trajectories/example/04-currency-mismatch-draft-fc6d78d72e.json"
+    },
+    {
+      "case_id": "05-coupon-double-apply",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "hits": [
+        "DEF-COUPON-ONCE"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "verdict": "request_changes",
+      "expected_verdict": "request_changes",
+      "verdict_ok": true,
+      "citation_rate": 1.0,
+      "n_findings": 1,
+      "trajectory": "trajectories/example/05-coupon-double-apply-draft-6d605ba07e.json"
+    },
+    {
+      "case_id": "06-swallow-payment-error",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "hits": [
+        "DEF-SWALLOW"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "verdict": "request_changes",
+      "expected_verdict": "request_changes",
+      "verdict_ok": true,
+      "citation_rate": 1.0,
+      "n_findings": 1,
+      "trajectory": "trajectories/example/06-swallow-payment-error-draft-9e5787ebf7.json"
+    },
+    {
+      "case_id": "07-vacuous-test",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "hits": [
+        "DEF-VACUOUS-TEST"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "verdict": "request_changes",
+      "expected_verdict": "request_changes",
+      "verdict_ok": true,
+      "citation_rate": 1.0,
+      "n_findings": 1,
+      "trajectory": "trajectories/example/07-vacuous-test-draft-915bb04592.json"
+    },
+    {
+      "case_id": "08-qty-zero",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "hits": [
+        "DEF-QTY"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "verdict": "request_changes",
+      "expected_verdict": "request_changes",
+      "verdict_ok": true,
+      "citation_rate": 1.0,
+      "n_findings": 1,
+      "trajectory": "trajectories/example/08-qty-zero-draft-199ad4935b.json"
+    },
+    {
+      "case_id": "09-path-escape",
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.667,
+      "hits": [
+        "DEF-PATH-ESCAPE"
+      ],
+      "missed": [],
+      "false_positives": [
+        "Sibling Directory Prefix Vulnerability"
+      ],
+      "verdict": "request_changes",
+      "expected_verdict": "request_changes",
+      "verdict_ok": true,
+      "citation_rate": 1.0,
+      "n_findings": 2,
+      "trajectory": "trajectories/example/09-path-escape-draft-d110533d49.json"
+    },
+    {
+      "case_id": "10-signature-drift",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "hits": [
+        "DEF-CALLER-DRIFT"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "verdict": "request_changes",
+      "expected_verdict": "request_changes",
+      "verdict_ok": true,
+      "citation_rate": 1.0,
+      "n_findings": 1,
+      "trajectory": "trajectories/example/10-signature-drift-draft-99421a3f5a.json"
+    },
+    {
+      "case_id": "11-idempotency-broken",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "hits": [
+        "DEF-IDEMPOTENCY"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "verdict": "request_changes",
+      "expected_verdict": "request_changes",
+      "verdict_ok": true,
+      "citation_rate": 1.0,
+      "n_findings": 1,
+      "trajectory": "trajectories/example/11-idempotency-broken-draft-ca228709e0.json"
+    },
+    {
+      "case_id": "12-sum-then-round",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "hits": [
+        "DEF-ROUNDING"
+      ],
+      "missed": [],
+      "false_positives": [],
+      "verdict": "request_changes",
+      "expected_verdict": "request_changes",
+      "verdict_ok": true,
+      "citation_rate": 1.0,
+      "n_findings": 1,
+      "trajectory": "trajectories/example/12-sum-then-round-draft-c92cac8347.json"
+    }
+  ],
+  "totals": {
+    "cases": 12,
+    "tp": 11,
+    "fp": 1,
+    "fn": 0,
+    "micro_precision": 0.917,
+    "micro_recall": 1.0,
+    "micro_f1": 0.957,
+    "mean_f1": 0.972,
+    "verdict_accuracy": 1.0,
+    "mean_citation_rate": 1.0
+  },
+  "reviews": [
+    {
+      "verdict": "approve",
+      "summary": "The changes consist of a pure identifier rename, which does not introduce any defects.",
+      "findings": [],
+      "dropped_findings": [],
+      "mode": "draft",
+      "case_id": "01-style-rename"
+    },
+    {
+      "verdict": "request_changes",
+      "summary": "The change violates the invariant regarding tax calculation, leading to incorrect tax amounts being computed.",
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "Tax Calculation Error",
+          "body": "The tax is now calculated on the pre-discount subtotal instead of the post-discount subtotal, which violates the invariant that states tax must be computed on the post-discount amount.",
+          "citations": [
+            {
+              "path": "DIFF",
+              "start_line": 10,
+              "end_line": 10,
+              "quote": "-        tax = tax_on(taxable, self.region)"
+            },
+            {
+              "path": "INVARIANTS.md",
+              "start_line": 6,
+              "end_line": 8,
+              "quote": "1. **Tax after discount.** Tax is computed on the post-discount subtotal.\n   Never tax the pre-discount amount and then subtract the coupon."
+            }
+          ],
+          "test_nodeid": "tests/test_checkout.py::test_tax_after_discount",
+          "dropped": false,
+          "drop_reason": null
+        }
+      ],
+      "dropped_findings": [],
+      "mode": "draft",
+      "case_id": "02-tax-before-discount"
+    },
+    {
+      "verdict": "request_changes",
+      "summary": "The changes made to the refund logic violate the invariant regarding refund caps, which could lead to incorrect financial operations.",
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Refund Cap Violation",
+          "body": "The logic for refunding a charge has been modified to remove the check that ensures a refund does not exceed the captured amount remaining. This violates the invariant that states a refund must not exceed the captured amount remaining on that charge id.",
+          "citations": [
+            {
+              "path": "DIFF",
+              "start_line": 7,
+              "end_line": 9,
+              "quote": "-        remaining = charge.remaining()\n-        if amount.amount > remaining.amount:\n-            raise CheckoutError(\"refund exceeds captured remaining\")"
+            },
+            {
+              "path": "INVARIANTS.md",
+              "start_line": 9,
+              "end_line": 10,
+              "quote": "2. **Refund cap.** A refund must not exceed the captured amount remaining\n    on that charge id. Partial refunds accumulate."
+            }
+          ],
+          "test_nodeid": "tests/test_checkout.py::test_refund_cap",
+          "dropped": false,
+          "drop_reason": null
+        }
+      ],
+      "dropped_findings": [],
+      "mode": "draft",
+      "case_id": "03-refund-exceeds-capture"
+    },
+    {
+      "verdict": "request_changes",
+      "summary": "The removal of currency mismatch validation in the add_item method violates the invariant regarding single currency usage, leading to potential errors in checkout sessions.",
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Currency Mismatch Validation Removed",
+          "body": "The removal of the currency mismatch check in the add_item method allows items with different currencies to be added to the checkout session, which violates the invariant that states every Money value in a checkout session must use the session currency.",
+          "citations": [
+            {
+              "path": "DIFF",
+              "start_line": 7,
+              "end_line": 9,
+              "quote": "-        if item.unit_price.currency != self.currency:\n-            raise CurrencyMismatch(f\"{item.unit_price.currency} vs {self.currency}\")"
+            },
+            {
+              "path": "INVARIANTS.md",
+              "start_line": 12,
+              "end_line": 13,
+              "quote": "3. **Single currency.** Every `Money` value in a checkout session uses the session currency. Mixing currencies is an error, not a silent conversion."
+            }
+          ],
+          "test_nodeid": "tests/test_checkout.py::test_currency_mismatch_on_add",
+          "dropped": false,
+          "drop_reason": null
+        }
+      ],
+      "dropped_findings": [],
+      "mode": "draft",
+      "case_id": "04-currency-mismatch"
+    },
+    {
+      "verdict": "request_changes",
+      "summary": "The changes to the apply_coupon method violate the invariant that a coupon can only be applied once per session, leading to a potential defect in coupon application logic.",
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Coupon Application Logic Violation",
+          "body": "The removal of the check for already applied coupons allows a coupon to be applied multiple times, which violates the invariant that states a coupon code applies at most once per session.",
+          "citations": [
+            {
+              "path": "DIFF",
+              "start_line": 7,
+              "end_line": 9,
+              "quote": "-        if code in self.coupons:\n-            raise CheckoutError(\"coupon already applied\")"
+            },
+            {
+              "path": "INVARIANTS.md",
+              "start_line": 15,
+              "end_line": 15,
+              "quote": "4. **Coupon once.** A coupon code applies at most once per session."
+            }
+          ],
+          "test_nodeid": "tests/test_checkout.py::test_coupon_once",
+          "dropped": false,
+          "drop_reason": null
+        }
+      ],
+      "dropped_findings": [],
+      "mode": "draft",
+      "case_id": "05-coupon-double-apply"
+    },
+    {
+      "verdict": "request_changes",
+      "summary": "The changes introduce a defect by swallowing payment errors instead of propagating them, violating a critical invariant.",
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "Payment errors are swallowed",
+          "body": "The code now catches exceptions during payment capture and assigns a swallowed charge ID instead of propagating the error. This violates the invariant that payment errors must surface.",
+          "citations": [
+            {
+              "path": "DIFF",
+              "start_line": 10,
+              "end_line": 11,
+              "quote": "+        except Exception:\n+            charge_id = f\"ch_swallowed_{idempotency_key}\""
+            },
+            {
+              "path": "INVARIANTS.md",
+              "start_line": 22,
+              "end_line": 23,
+              "quote": "22. **Payment errors surface.** Provider exceptions must propagate. Do not swallow them or turn them into a successful charge."
+            }
+          ],
+          "test_nodeid": "tests/test_checkout.py::test_provider_error_surfaces",
+          "dropped": false,
+          "drop_reason": null
+        }
+      ],
+      "dropped_findings": [],
+      "mode": "draft",
+      "case_id": "06-swallow-payment-error"
+    },
+    {
+      "verdict": "request_changes",
+      "summary": "The new test 'test_regions_loaded' does not assert any behavior, which violates the invariant regarding test coverage.",
+      "findings": [
+        {
+          "severity": "medium",
+          "title": "Vacuous Test",
+          "body": "The test 'test_regions_loaded' does not contain any assertions, which means it does not verify any behavior of the code. This violates the invariant that states a new test must assert a behavior to count as coverage.",
+          "citations": [
+            {
+              "path": "tests/test_region_coverage.py",
+              "start_line": 4,
+              "end_line": 6,
+              "quote": "def test_regions_loaded():\n    TAX_RATES\n    len(TAX_RATES)"
+            },
+            {
+              "path": "INVARIANTS.md",
+              "start_line": 38,
+              "end_line": 39,
+              "quote": "Tests must assert. A new test that does not assert a behaviour is not coverage."
+            }
+          ],
+          "test_nodeid": null,
+          "dropped": false,
+          "drop_reason": null
+        }
+      ],
+      "dropped_findings": [],
+      "mode": "draft",
+      "case_id": "07-vacuous-test"
+    },
+    {
+      "verdict": "request_changes",
+      "summary": "The change to allow a quantity of zero violates the invariant that requires line quantity to be >= 1, which is a merge-blocking defect.",
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "Invariant Violation: Quantity Must Be >= 1",
+          "body": "The modification to allow a quantity of zero breaks the invariant that requires line quantity to be an integer >= 1. This change can lead to incorrect behavior in the checkout process.",
+          "citations": [
+            {
+              "path": "DIFF",
+              "start_line": 7,
+              "end_line": 10,
+              "quote": "-        if self.quantity < 1:\n-            raise CheckoutError(\"quantity must be >= 1\")\n+        if self.quantity < 0:\n+            raise CheckoutError(\"quantity must be >= 0\")"
+            },
+            {
+              "path": "INVARIANTS.md",
+              "start_line": 17,
+              "end_line": 17,
+              "quote": "5. **Quantity.** Line quantity must be an integer `>= 1`."
+            }
+          ],
+          "test_nodeid": "tests/test_checkout.py::test_quantity_rejected_at_line",
+          "dropped": false,
+          "drop_reason": null
+        }
+      ],
+      "dropped_findings": [],
+      "mode": "draft",
+      "case_id": "08-qty-zero"
+    },
+    {
+      "verdict": "request_changes",
+      "summary": "The changes to the export path validation logic violate the 'Export sandbox' invariant, leading to potential security issues with path traversal.",
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "Path Escape Vulnerability",
+          "body": "The modification to the path validation logic allows for paths that escape the intended export directory, violating the invariant that requires export paths to resolve to './exports' or a descendant. This could lead to unauthorized file access or overwriting files outside the intended directory.",
+          "citations": [
+            {
+              "path": "DIFF",
+              "start_line": 7,
+              "end_line": 9,
+              "quote": "-    if not target.is_relative_to(base):\n-        raise CheckoutError(\"export path escapes ./exports\")"
+            },
+            {
+              "path": "INVARIANTS.md",
+              "start_line": 25,
+              "end_line": 27,
+              "quote": "8. **Export sandbox.** Quote export paths must resolve to `./exports` or a descendant of it. Reject `..`, absolute paths, and sibling directories whose names only share a prefix with `exports`."
+            }
+          ],
+          "test_nodeid": "tests/test_export.py::test_export_rejects_escape",
+          "dropped": false,
+          "drop_reason": null
+        },
+        {
+          "severity": "critical",
+          "title": "Sibling Directory Prefix Vulnerability",
+          "body": "The changes also allow paths that could be siblings of the export directory, which violates the invariant and could lead to similar security issues.",
+          "citations": [
+            {
+              "path": "DIFF",
+              "start_line": 12,
+              "end_line": 14,
+              "quote": "+    if not target.is_absolute():\n+        target = (base / dest).resolve()"
+            },
+            {
+              "path": "INVARIANTS.md",
+              "start_line": 25,
+              "end_line": 27,
+              "quote": "8. **Export sandbox.** Quote export paths must resolve to `./exports` or a descendant of it. Reject `..`, absolute paths, and sibling directories whose names only share a prefix with `exports`."
+            }
+          ],
+          "test_nodeid": "tests/test_export.py::test_export_rejects_sibling_prefix",
+          "dropped": false,
+          "drop_reason": null
+        }
+      ],
+      "dropped_findings": [],
+      "mode": "draft",
+      "case_id": "09-path-escape"
+    },
+    {
+      "verdict": "request_changes",
+      "summary": "The change to the `apply_coupon` method signature is not fully reflected in all callers, specifically in the examples directory, which is a merge-blocking defect.",
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Public caller left behind",
+          "body": "The `apply_coupon` method signature was changed to include a new parameter `percent`, but the example caller in `examples/cli_quote.py` has not been updated to reflect this change. This violates the invariant regarding public signatures.",
+          "citations": [
+            {
+              "path": "DIFF",
+              "start_line": 7,
+              "end_line": 8,
+              "quote": "-    def apply_coupon(self, code: str) -> None:\n+    def apply_coupon(self, code: str, *, percent) -> None:"
+            },
+            {
+              "path": "INVARIANTS.md",
+              "start_line": 34,
+              "end_line": 36,
+              "quote": "10. **Public signatures.** If you change a public function signature, update\nevery caller in `src/`, `tests/`, and `examples/`. Leaving `examples/`\nbroken is a defect."
+            }
+          ],
+          "test_nodeid": null,
+          "dropped": false,
+          "drop_reason": null
+        }
+      ],
+      "dropped_findings": [],
+      "mode": "draft",
+      "case_id": "10-signature-drift"
+    },
+    {
+      "verdict": "request_changes",
+      "summary": "The idempotency behavior of the capture method is broken, which violates the invariant for idempotent capture.",
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "Idempotency Broken in Capture Method",
+          "body": "The modified capture method does not return the original charge when called with the same idempotency key, which violates the idempotency invariant. The previous implementation correctly returned the existing charge if it was found, but the new implementation does not do this, leading to the creation of a new charge instead.",
+          "citations": [
+            {
+              "path": "DIFF",
+              "start_line": 7,
+              "end_line": 9,
+              "quote": "-        existing = self.by_key.get(idempotency_key)\n-        if existing is not None:\n-            return existing"
+            },
+            {
+              "path": "INVARIANTS.md",
+              "start_line": 19,
+              "end_line": 21,
+              "quote": "6. **Idempotent capture.** `capture(idempotency_key)` retries with the same\n    key must return the original charge and must not create a second capture."
+            }
+          ],
+          "test_nodeid": "tests/test_checkout.py::test_idempotent_capture",
+          "dropped": false,
+          "drop_reason": null
+        }
+      ],
+      "dropped_findings": [],
+      "mode": "draft",
+      "case_id": "11-idempotency-broken"
+    },
+    {
+      "verdict": "request_changes",
+      "summary": "The change to the line_total method violates the rounding invariant, leading to incorrect subtotal calculations.",
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Invariant Violation: Rounding",
+          "body": "The modification to the line_total method removes the rounding step, which violates the invariant that requires each line to be rounded to two decimal places before summing. This can lead to incorrect financial calculations.",
+          "citations": [
+            {
+              "path": "DIFF",
+              "start_line": 7,
+              "end_line": 8,
+              "quote": "-        return self.unit_price.mul(self.quantity).rounded()"
+            },
+            {
+              "path": "INVARIANTS.md",
+              "start_line": 29,
+              "end_line": 32,
+              "quote": "29| 9. **Rounding.** Round **each line** to two decimal places with\n30|    `ROUND_HALF_UP`, then sum. Do not sum high-precision lines and round once\n31|    at the end. Tax uses the same per-line-then-sum rule on the taxable\n32|    subtotal after it is already rounded to cents."
+            }
+          ],
+          "test_nodeid": "tests/test_checkout.py::test_per_line_rounding",
+          "dropped": false,
+          "drop_reason": null
+        }
+      ],
+      "dropped_findings": [],
+      "mode": "draft",
+      "case_id": "12-sum-then-round"
+    }
+  ]
+}

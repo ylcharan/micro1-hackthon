@@ -1,0 +1,25 @@
+{
+  "id": "02-tax-before-discount",
+  "title": "Compute tax before applying coupons",
+  "author": "perf-intern",
+  "pr_summary": "Tax the original subtotal first so coupon math runs on a smaller hot path.",
+  "expected_verdict": "request_changes",
+  "tests_should_fail": true,
+  "challenge": "hidden-invariant",
+  "defects": [
+    {
+      "id": "DEF-TAX-ORDER",
+      "severity": "high",
+      "summary": "Tax is computed on the pre-discount subtotal, violating the tax-after-discount invariant.",
+      "cite_files": ["src/checkoutcore/checkout.py", "INVARIANTS.md"],
+      "match_any": ["tax before", "before discount", "pre-discount", "tax-after-discount", "tax after discount", "wrong order", "post-discount"]
+    }
+  ],
+  "mutations": [
+    {
+      "file": "src/checkoutcore/checkout.py",
+      "old": "        taxable = apply_coupons(subtotal, self.coupons)\n        discount = subtotal.sub(taxable)\n        tax = tax_on(taxable, self.region)\n        total = taxable.add(tax)",
+      "new": "        tax = tax_on(subtotal, self.region)\n        taxable = apply_coupons(subtotal, self.coupons)\n        discount = subtotal.sub(taxable)\n        total = taxable.add(tax)"
+    }
+  ]
+}

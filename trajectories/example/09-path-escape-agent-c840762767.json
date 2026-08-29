@@ -1,0 +1,222 @@
+{
+  "run_id": "c840762767",
+  "mode": "agent",
+  "case_id": "09-path-escape",
+  "started_at": "2026-08-28T22:23:04.236911+00:00",
+  "verdict": "request_changes",
+  "n_findings": 2,
+  "events": [
+    {
+      "ts": "2026-08-28T22:23:04.236930+00:00",
+      "kind": "start",
+      "pr_summary": "Remove the exports sandbox so we can write into shared NFS paths.",
+      "diff_chars": 671,
+      "changed": [
+        "src/checkoutcore/export.py"
+      ]
+    },
+    {
+      "ts": "2026-08-28T22:23:04.637404+00:00",
+      "kind": "tool_pack",
+      "agent": "explorer",
+      "notes": "deterministic explore: diff, INVARIANTS.md, pytest, excerpts, callers",
+      "pack_chars": 4417,
+      "pytest_excerpt": "# pytest\n........FF.....                                                          [100%]\n=================================== FAILURES ===================================\n__________________________ test_export_rejects_escape __________________________\ntests/test_export.py:11: in test_export_rejects_escape\n    with pytest.raises(CheckoutError):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   Failed: DID NOT RAISE CheckoutError\n______________________ test_export_rejects_sibling_prefix ______________________\ntests/test_export.py:19: in test_export_rejects_sibling_prefix\n    with pytest.raises(CheckoutError):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   Failed: DID NOT RAISE CheckoutError\n=========================== short test summary info ============================\nFAILED tests/test_export.py::test_export_rejects_escape - Failed: DID NOT RAI...\nFAILED tests/test_export.py::test_export_rejects_sibling_prefix - Failed: DID...\n2 failed, 13 passed in 0.06s\n\n\n# Changed files\n## src/checkoutcore/export.py\n 1| from __future__ import annotations\n 2| \n 3| import json\n 4| from pathlib import Path\n 5| \n 6| from checkoutcore.money import CheckoutError\n 7| \n 8| \n 9| def export_quote(payload: dict, dest: s"
+    },
+    {
+      "ts": "2026-08-28T22:23:04.637715+00:00",
+      "kind": "agent_instructions",
+      "agent": "reviewer",
+      "instructions": "You are a staff engineer reviewing a pull request on checkoutcore for Maya,\nwho does not own this repo and will paste your review into GitHub.\n\nYou receive a context pack:\n- numbered unified diff (virtual citation path `DIFF`)\n- deterministic diff checks\n- numbered INVARIANTS.md (use those line numbers)\n- pytest output\n- numbered excerpts of changed files (use those line numbers)\n- caller hits for changed names\n\nRules:\n- A finding is allowed only if it is a merge-blocking defect: invariant break, test gap that hides a break, security, money correctness, or a public caller left behind.\n- Style, naming, and formatting are not findings.\n- Every finding MUST include at least two citations:\n  1. changed evidence: a verbatim `quote` from `DIFF` or a numbered changed file\n  2. invariant: a verbatim `quote` from numbered INVARIANTS.md, with those line numbers\n- Cite `DIFF` for deleted or replaced code. Keep the leading `-`/`+` markers in the quote.\n- Copy quotes exactly from the numbered pack. Do not paraphrase.\n- If pytest failed, treat failing node ids as extra evidence, not as a substitute for those two citations.\n- If pytest passed, you must still read invariants and callers. Green tests do not mean approve when an example caller or a vacuous test is in the diff.\n- If `pure_identifier_rename=true`, verdict is \"approve\" and findings is []. A clean rename is not a defect; do not cite an unrelated invariant.\n\nReturn ONLY JSON with this shape:\n{\n  \"verdict\": \"approve\" | \"comment\" | \"request_changes\",\n  \"summary\": \"string\",\n  \"findings\": [\n    {\n      \"severity\": \"low\" | \"medium\" | \"high\" | \"critical\",\n      \"title\": \"string\",\n      \"body\": \"string\",\n      \"citations\": [\n        {\"path\": \"DIFF or relative/path.py\", \"start_line\": 1, \"end_line\": 3, \"quote\": \"verbatim\"},\n        {\"path\": \"INVARIANTS.md\", \"start_line\": 1, \"end_line\": 2, \"quote\": \"verbatim\"}\n      ],\n      \"test_nodeid\": \"optional pytest node id or null\"\n    }\n  ]\n}\n"
+    },
+    {
+      "ts": "2026-08-28T22:23:04.637801+00:00",
+      "kind": "llm_request",
+      "agent": "reviewer",
+      "messages_chars": 6391
+    },
+    {
+      "ts": "2026-08-28T22:23:11.139064+00:00",
+      "kind": "llm_response",
+      "agent": "reviewer",
+      "content": "{\n  \"verdict\": \"request_changes\",\n  \"summary\": \"The changes to the export_quote function violate the 'Export sandbox' invariant, leading to potential security issues with path handling.\",\n  \"findings\": [\n    {\n      \"severity\": \"critical\",\n      \"title\": \"Path Escape Vulnerability\",\n      \"body\": \"The modification to the export_quote function allows paths that escape the intended export directory, violating the invariant that requires export paths to resolve to './exports' or its descendants. This could lead to unauthorized file access or overwriting files outside the intended directory.\",\n      \"citations\": [\n        {\"path\": \"DIFF\", \"start_line\": 7, \"end_line\": 9, \"quote\": \"-    if not target.is_relative_to(base):\\n-        raise CheckoutError(\\\"export path escapes ./exports\\\")\"},\n        {\"path\": \"INVARIANTS.md\", \"start_line\": 25, \"end_line\": 27, \"quote\": \"8. **Export sandbox.** Quote export paths must resolve to `./exports` or a descendant of it. Reject `..`, absolute paths, and sibling directories whose names only share a prefix with `exports`.\"}\n      ],\n      \"test_nodeid\": \"tests/test_export.py::test_export_rejects_escape\"\n    },\n    {\n      \"severity\": \"critical\",\n      \"title\": \"Sibling Directory Prefix Vulnerability\",\n      \"body\": \"The changes also allow paths that may resolve to sibling directories with names that only share a prefix with 'exports', which is a violation of the export sandbox invariant.\",\n      \"citations\": [\n        {\"path\": \"DIFF\", \"start_line\": 12, \"end_line\": 14, \"quote\": \"+    if not target.is_absolute():\\n+        target = (base / dest).resolve()\"},\n        {\"path\": \"INVARIANTS.md\", \"start_line\": 25, \"end_line\": 27, \"quote\": \"8. **Export sandbox.** Quote export paths must resolve to `./exports` or a descendant of it. Reject `..`, absolute paths, and sibling directories whose names only share a prefix with `exports`.\"}\n      ],\n      \"test_nodeid\": \"tests/test_export.py::test_export_rejects_sibling_prefix\"\n    }\n  ]\n}"
+    },
+    {
+      "ts": "2026-08-28T22:23:11.140042+00:00",
+      "kind": "draft_review",
+      "review": {
+        "verdict": "request_changes",
+        "summary": "The changes to the export_quote function violate the 'Export sandbox' invariant, leading to potential security issues with path handling.",
+        "findings": [
+          {
+            "severity": "critical",
+            "title": "Path Escape Vulnerability",
+            "body": "The modification to the export_quote function allows paths that escape the intended export directory, violating the invariant that requires export paths to resolve to './exports' or its descendants. This could lead to unauthorized file access or overwriting files outside the intended directory.",
+            "citations": [
+              {
+                "path": "DIFF",
+                "start_line": 7,
+                "end_line": 9,
+                "quote": "-    if not target.is_relative_to(base):\n-        raise CheckoutError(\"export path escapes ./exports\")"
+              },
+              {
+                "path": "INVARIANTS.md",
+                "start_line": 25,
+                "end_line": 27,
+                "quote": "8. **Export sandbox.** Quote export paths must resolve to `./exports` or a descendant of it. Reject `..`, absolute paths, and sibling directories whose names only share a prefix with `exports`."
+              }
+            ],
+            "test_nodeid": "tests/test_export.py::test_export_rejects_escape",
+            "dropped": false,
+            "drop_reason": null
+          },
+          {
+            "severity": "critical",
+            "title": "Sibling Directory Prefix Vulnerability",
+            "body": "The changes also allow paths that may resolve to sibling directories with names that only share a prefix with 'exports', which is a violation of the export sandbox invariant.",
+            "citations": [
+              {
+                "path": "DIFF",
+                "start_line": 12,
+                "end_line": 14,
+                "quote": "+    if not target.is_absolute():\n+        target = (base / dest).resolve()"
+              },
+              {
+                "path": "INVARIANTS.md",
+                "start_line": 25,
+                "end_line": 27,
+                "quote": "8. **Export sandbox.** Quote export paths must resolve to `./exports` or a descendant of it. Reject `..`, absolute paths, and sibling directories whose names only share a prefix with `exports`."
+              }
+            ],
+            "test_nodeid": "tests/test_export.py::test_export_rejects_sibling_prefix",
+            "dropped": false,
+            "drop_reason": null
+          }
+        ],
+        "dropped_findings": [],
+        "mode": "draft",
+        "case_id": "09-path-escape"
+      }
+    },
+    {
+      "ts": "2026-08-28T22:23:11.141767+00:00",
+      "kind": "verify",
+      "agent": "verifier",
+      "kept": [
+        "Path Escape Vulnerability",
+        "Sibling Directory Prefix Vulnerability"
+      ],
+      "dropped": [],
+      "citations": [
+        {
+          "title": "Path Escape Vulnerability",
+          "citations": [
+            {
+              "path": "DIFF",
+              "start_line": 7,
+              "end_line": 9,
+              "quote": "-    if not target.is_relative_to(base):\n-        raise CheckoutError(\"export path escapes ./exports\")"
+            },
+            {
+              "path": "INVARIANTS.md",
+              "start_line": 25,
+              "end_line": 27,
+              "quote": "8. **Export sandbox.** Quote export paths must resolve to `./exports` or a descendant of it. Reject `..`, absolute paths, and sibling directories whose names only share a prefix with `exports`."
+            }
+          ]
+        },
+        {
+          "title": "Sibling Directory Prefix Vulnerability",
+          "citations": [
+            {
+              "path": "DIFF",
+              "start_line": 11,
+              "end_line": 12,
+              "quote": "+    if not target.is_absolute():\n+        target = (base / dest).resolve()"
+            },
+            {
+              "path": "INVARIANTS.md",
+              "start_line": 25,
+              "end_line": 27,
+              "quote": "8. **Export sandbox.** Quote export paths must resolve to `./exports` or a descendant of it. Reject `..`, absolute paths, and sibling directories whose names only share a prefix with `exports`."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ts": "2026-08-28T22:23:11.142031+00:00",
+      "kind": "agent_instructions",
+      "agent": "synthesizer",
+      "instructions": "You write the final GitHub review Maya will paste.\n\nYou receive ONLY findings that already passed citation verification.\nDo not add findings. Do not restore dropped claims. Do not soften a\ncritical money or security defect into a nit.\n\nIf findings is empty, write a short approve note that says you checked\nthe diff, invariants, tests, and callers.\n\nIf findings remain, verdict must be request_changes unless every finding\nis low severity, in which case comment.\n\nKeep every citation unchanged, including path, line range, and quote.\nEach finding must still have both a `DIFF`/changed-file citation and an INVARIANTS.md citation.\n\nReturn ONLY JSON with the same schema as the reviewer: verdict, summary, findings.\n"
+    },
+    {
+      "ts": "2026-08-28T22:23:11.142135+00:00",
+      "kind": "llm_request",
+      "agent": "synthesizer"
+    },
+    {
+      "ts": "2026-08-28T22:23:18.575921+00:00",
+      "kind": "llm_response",
+      "agent": "synthesizer",
+      "content": "{\n  \"verdict\": \"request_changes\",\n  \"summary\": \"The changes to the export_quote function violate the 'Export sandbox' invariant, leading to potential security issues with path handling.\",\n  \"findings\": [\n    {\n      \"severity\": \"critical\",\n      \"title\": \"Path Escape Vulnerability\",\n      \"body\": \"The modification to the export_quote function allows paths that escape the intended export directory, violating the invariant that requires export paths to resolve to './exports' or its descendants. This could lead to unauthorized file access or overwriting files outside the intended directory.\",\n      \"citations\": [\n        {\n          \"path\": \"DIFF\",\n          \"start_line\": 7,\n          \"end_line\": 9,\n          \"quote\": \"-    if not target.is_relative_to(base):\\n-        raise CheckoutError(\\\"export path escapes ./exports\\\")\"\n        },\n        {\n          \"path\": \"INVARIANTS.md\",\n          \"start_line\": 25,\n          \"end_line\": 27,\n          \"quote\": \"8. **Export sandbox.** Quote export paths must resolve to `./exports` or a descendant of it. Reject `..`, absolute paths, and sibling directories whose names only share a prefix with `exports`.\"\n        }\n      ],\n      \"test_nodeid\": \"tests/test_export.py::test_export_rejects_escape\",\n      \"dropped\": false,\n      \"drop_reason\": null\n    },\n    {\n      \"severity\": \"critical\",\n      \"title\": \"Sibling Directory Prefix Vulnerability\",\n      \"body\": \"The changes also allow paths that may resolve to sibling directories with names that only share a prefix with 'exports', which is a violation of the export sandbox invariant.\",\n      \"citations\": [\n        {\n          \"path\": \"DIFF\",\n          \"start_line\": 11,\n          \"end_line\": 12,\n          \"quote\": \"+    if not target.is_absolute():\\n+        target = (base / dest).resolve()\"\n        },\n        {\n          \"path\": \"INVARIANTS.md\",\n          \"start_line\": 25,\n          \"end_line\": 27,\n          \"quote\": \"8. **Export sandbox.** Quote export paths must resolve to `./exports` or a descendant of it. Reject `..`, absolute paths, and sibling directories whose names only share a prefix with `exports`.\"\n        }\n      ],\n      \"test_nodeid\": \"tests/test_export.py::test_export_rejects_sibling_prefix\",\n      \"dropped\": false,\n      \"drop_reason\": null\n    }\n  ],\n  \"dropped_findings\": [],\n  \"mode\": \"draft\",\n  \"case_id\": \"09-path-escape\"\n}"
+    },
+    {
+      "ts": "2026-08-28T22:23:18.579356+00:00",
+      "kind": "final_review",
+      "review": {
+        "verdict": "request_changes",
+        "summary": "The changes to the export_quote function violate the 'Export sandbox' invariant, leading to potential security issues with path handling.",
+        "findings": [
+          {
+            "severity": "critical",
+            "title": "Path Escape Vulnerability",
+            "body": "The modification to the export_quote function allows paths that escape the intended export directory, violating the invariant that requires export paths to resolve to './exports' or its descendants. This could lead to unauthorized file access or overwriting files outside the intended directory.",
+            "citations": [
+              {
+                "path": "DIFF",
+                "start_line": 7,
+                "end_line": 9,
+                "quote": "-    if not target.is_relative_to(base):\n-        raise CheckoutError(\"export path escapes ./exports\")"
+              },
+              {
+                "path": "INVARIANTS.md",
+                "start_line": 25,
+                "end_line": 27,
+                "quote": "8. **Export sandbox.** Quote export paths must resolve to `./exports` or a descendant of it. Reject `..`, absolute paths, and sibling directories whose names only share a prefix with `exports`."
+              }
+            ],
+            "test_nodeid": "tests/test_export.py::test_export_rejects_escape",
+            "dropped": false,
+            "drop_reason": null
+          },
+          {
+            "severity": "critical",
+            "title": "Sibling Directory Prefix Vulnerability",
+            "body": "The changes also allow paths that may resolve to sibling directories with names that only share a prefix with 'exports', which is a violation of the export sandbox invariant.",
+            "citations": [
+              {
+                "path": "DIFF",
+                "start_line": 11,
+                "end_line": 12,
+                "quote": "+    if not target.is_absolute():\n+        target = (base / dest).resolve()"
+              },
+              {
+                "path": "INVARIANTS.md",
+                "start_line": 25,
+                "end_line": 27,
+                "quote": "8. **Export sandbox.** Quote export paths must resolve to `./exports` or a descendant of it. Reject `..`, absolute paths, and sibling directories whose names only share a prefix with `exports`."
+              }
+            ],
+            "test_nodeid": "tests/test_export.py::test_export_rejects_sibling_prefix",
+            "dropped": false,
+            "drop_reason": null
+          }
+        ],
+        "dropped_findings": [],
+        "mode": "agent",
+        "case_id": "09-path-escape"
+      }
+    }
+  ]
+}

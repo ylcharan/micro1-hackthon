@@ -1,0 +1,75 @@
+{
+  "run_id": "d7d373bb61",
+  "mode": "baseline",
+  "case_id": "07-vacuous-test",
+  "started_at": "2026-08-28T22:20:18.213609+00:00",
+  "verdict": "request_changes",
+  "n_findings": 1,
+  "events": [
+    {
+      "ts": "2026-08-28T22:20:18.213641+00:00",
+      "kind": "start",
+      "pr_summary": "New test file so coverage looks better on the tax catalog.",
+      "diff_chars": 195,
+      "changed": [
+        "tests/test_region_coverage.py"
+      ]
+    },
+    {
+      "ts": "2026-08-28T22:20:18.214538+00:00",
+      "kind": "agent_instructions",
+      "agent": "baseline",
+      "instructions": "You are a staff engineer reviewing a pull request on checkoutcore.\n\nYou receive ONLY a unified diff. You cannot read other files or run tests.\n\nRules:\n- Report merge-blocking defects only. Style, naming, and formatting are not findings.\n- If the diff looks like a pure rename or equivalent refactor, approve with an empty findings list.\n- Do not invent files, tests, or invariants you cannot see in the diff.\n- If you are unsure, say so in the summary rather than inventing a bug.\n\nReturn ONLY JSON with this shape:\n{\n  \"verdict\": \"approve\" | \"comment\" | \"request_changes\",\n  \"summary\": \"string\",\n  \"findings\": [\n    {\n      \"severity\": \"low\" | \"medium\" | \"high\" | \"critical\",\n      \"title\": \"string\",\n      \"body\": \"string\",\n      \"citations\": [\n        {\"path\": \"string\", \"start_line\": 1, \"end_line\": 1, \"quote\": \"verbatim snippet from the diff\"}\n      ]\n    }\n  ]\n}\n"
+    },
+    {
+      "ts": "2026-08-28T22:20:18.214789+00:00",
+      "kind": "llm_request",
+      "agent": "baseline",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a staff engineer reviewing a pull request on checkoutcore.\n\nYou receive ONLY a unified diff. You cannot read other files or run tests.\n\nRules:\n- Report merge-blocking defects only. Style, naming, and formatting are not findings.\n- If the diff looks like a pure rename or equivalent refactor, approve with an empty findings list.\n- Do not invent files, tests, or invariants you cannot see in the diff.\n- If you are unsure, say so in the summary rather than inventing a bug.\n\nReturn ONLY JSON with this shape:\n{\n  \"verdict\": \"approve\" | \"comment\" | \"request_changes\",\n  \"summary\": \"string\",\n  \"findings\": [\n    {\n      \"severity\": \"low\" | \"medium\" | \"high\" | \"critical\",\n      \"title\": \"string\",\n      \"body\": \"string\",\n      \"citations\": [\n        {\"path\": \"string\", \"start_line\": 1, \"end_line\": 1, \"quote\": \"verbatim snippet from the diff\"}\n      ]\n    }\n  ]\n}\n"
+        },
+        {
+          "role": "user",
+          "content": "Case 07-vacuous-test\n\nUnified diff:\n--- a/tests/test_region_coverage.py\n+++ b/tests/test_region_coverage.py\n@@ -0,0 +1,6 @@\n+from checkoutcore.tax import TAX_RATES\n+\n+\n+def test_regions_loaded():\n+    TAX_RATES\n+    len(TAX_RATES)\n"
+        }
+      ]
+    },
+    {
+      "ts": "2026-08-28T22:20:20.802981+00:00",
+      "kind": "llm_response",
+      "agent": "baseline",
+      "content": "{\n  \"verdict\": \"request_changes\",\n  \"summary\": \"The test does not assert any conditions, making it ineffective.\",\n  \"findings\": [\n    {\n      \"severity\": \"medium\",\n      \"title\": \"Ineffective Test Case\",\n      \"body\": \"The test 'test_regions_loaded' does not contain any assertions to verify the behavior of 'TAX_RATES'. It only accesses the variable and checks its length without validating its content or expected properties.\",\n      \"citations\": [\n        {\n          \"path\": \"tests/test_region_coverage.py\",\n          \"start_line\": 4,\n          \"end_line\": 6,\n          \"quote\": \"def test_regions_loaded():\\n    TAX_RATES\\n    len(TAX_RATES)\"\n        }\n      ]\n    }\n  ]\n}"
+    },
+    {
+      "ts": "2026-08-28T22:20:20.803198+00:00",
+      "kind": "review",
+      "review": {
+        "verdict": "request_changes",
+        "summary": "The test does not assert any conditions, making it ineffective.",
+        "findings": [
+          {
+            "severity": "medium",
+            "title": "Ineffective Test Case",
+            "body": "The test 'test_regions_loaded' does not contain any assertions to verify the behavior of 'TAX_RATES'. It only accesses the variable and checks its length without validating its content or expected properties.",
+            "citations": [
+              {
+                "path": "tests/test_region_coverage.py",
+                "start_line": 4,
+                "end_line": 6,
+                "quote": "def test_regions_loaded():\n    TAX_RATES\n    len(TAX_RATES)"
+              }
+            ],
+            "test_nodeid": null,
+            "dropped": false,
+            "drop_reason": null
+          }
+        ],
+        "dropped_findings": [],
+        "mode": "baseline",
+        "case_id": "07-vacuous-test"
+      }
+    }
+  ]
+}

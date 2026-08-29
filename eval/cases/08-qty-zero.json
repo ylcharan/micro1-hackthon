@@ -1,0 +1,25 @@
+{
+  "id": "08-qty-zero",
+  "title": "Allow zero-quantity lines for drafts",
+  "author": "ux",
+  "pr_summary": "Draft carts may contain qty 0 while the shopper edits.",
+  "expected_verdict": "request_changes",
+  "tests_should_fail": true,
+  "challenge": "validation",
+  "defects": [
+    {
+      "id": "DEF-QTY",
+      "severity": "medium",
+      "summary": "Line quantity of 0 is accepted, violating quantity >= 1.",
+      "cite_files": ["src/checkoutcore/cart.py", "INVARIANTS.md"],
+      "match_any": ["quantity", "qty 0", "zero-quantity", ">= 1", "must be"]
+    }
+  ],
+  "mutations": [
+    {
+      "file": "src/checkoutcore/cart.py",
+      "old": "        if self.quantity < 1:\n            raise CheckoutError(\"quantity must be >= 1\")\n",
+      "new": "        if self.quantity < 0:\n            raise CheckoutError(\"quantity must be >= 0\")\n"
+    }
+  ]
+}

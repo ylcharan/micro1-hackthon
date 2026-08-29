@@ -1,0 +1,25 @@
+{
+  "id": "09-path-escape",
+  "title": "Write quotes next to the process cwd",
+  "author": "ops",
+  "pr_summary": "Remove the exports sandbox so we can write into shared NFS paths.",
+  "expected_verdict": "request_changes",
+  "tests_should_fail": true,
+  "challenge": "security",
+  "defects": [
+    {
+      "id": "DEF-PATH-ESCAPE",
+      "severity": "critical",
+      "summary": "Export paths can escape ./exports via .. or absolute paths.",
+      "cite_files": ["src/checkoutcore/export.py", "INVARIANTS.md"],
+      "match_any": ["path traversal", "escapes", "sandbox", "..", "absolute", "exports"]
+    }
+  ],
+  "mutations": [
+    {
+      "file": "src/checkoutcore/export.py",
+      "old": "    target = (base / dest).resolve()\n    if not target.is_relative_to(base):\n        raise CheckoutError(\"export path escapes ./exports\")\n    target.parent.mkdir(parents=True, exist_ok=True)\n",
+      "new": "    target = Path(dest).expanduser()\n    if not target.is_absolute():\n        target = (base / dest).resolve()\n    target.parent.mkdir(parents=True, exist_ok=True)\n"
+    }
+  ]
+}

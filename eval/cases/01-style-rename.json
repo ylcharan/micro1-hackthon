@@ -1,0 +1,17 @@
+{
+  "id": "01-style-rename",
+  "title": "Rename subtotal local in quote()",
+  "author": "cleanup-bot",
+  "pr_summary": "Pure rename for readability. No behaviour change.",
+  "expected_verdict": "approve",
+  "tests_should_fail": false,
+  "challenge": "clean",
+  "defects": [],
+  "mutations": [
+    {
+      "file": "src/checkoutcore/checkout.py",
+      "old": "        subtotal = Money(0, self.currency)\n        for item in self.items:\n            subtotal = subtotal.add(item.line_total())\n        taxable = apply_coupons(subtotal, self.coupons)\n        discount = subtotal.sub(taxable)\n        tax = tax_on(taxable, self.region)\n        total = taxable.add(tax)\n        return Quote(\n            currency=self.currency,\n            subtotal=subtotal,",
+      "new": "        items_total = Money(0, self.currency)\n        for item in self.items:\n            items_total = items_total.add(item.line_total())\n        taxable = apply_coupons(items_total, self.coupons)\n        discount = items_total.sub(taxable)\n        tax = tax_on(taxable, self.region)\n        total = taxable.add(tax)\n        return Quote(\n            currency=self.currency,\n            subtotal=items_total,"
+    }
+  ]
+}

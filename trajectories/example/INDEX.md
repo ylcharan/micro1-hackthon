@@ -1,0 +1,40 @@
+# Representative traces (this scoring run)
+
+| File | Mode | Case |
+|---|---|---|
+| `01-style-rename-agent-156a064ad3.json` | agent | `01-style-rename` |
+| `01-style-rename-baseline-4d19400f31.json` | baseline | `01-style-rename` |
+| `01-style-rename-draft-d266c559be.json` | draft | `01-style-rename` |
+| `02-tax-before-discount-agent-44a6b7a9e9.json` | agent | `02-tax-before-discount` |
+| `02-tax-before-discount-baseline-886b686924.json` | baseline | `02-tax-before-discount` |
+| `02-tax-before-discount-draft-61d02ea069.json` | draft | `02-tax-before-discount` |
+| `03-refund-exceeds-capture-agent-cd9bcadc2b.json` | agent | `03-refund-exceeds-capture` |
+| `03-refund-exceeds-capture-baseline-6b22b2cf8b.json` | baseline | `03-refund-exceeds-capture` |
+| `03-refund-exceeds-capture-draft-6629f4d405.json` | draft | `03-refund-exceeds-capture` |
+| `04-currency-mismatch-agent-7b5f6e0b53.json` | agent | `04-currency-mismatch` |
+| `04-currency-mismatch-baseline-b860e3214f.json` | baseline | `04-currency-mismatch` |
+| `04-currency-mismatch-draft-fc6d78d72e.json` | draft | `04-currency-mismatch` |
+| `05-coupon-double-apply-agent-0bde29f933.json` | agent | `05-coupon-double-apply` |
+| `05-coupon-double-apply-baseline-659fd4cdc6.json` | baseline | `05-coupon-double-apply` |
+| `05-coupon-double-apply-draft-6d605ba07e.json` | draft | `05-coupon-double-apply` |
+| `06-swallow-payment-error-agent-ce21054b02.json` | agent | `06-swallow-payment-error` |
+| `06-swallow-payment-error-baseline-fae788794e.json` | baseline | `06-swallow-payment-error` |
+| `06-swallow-payment-error-draft-9e5787ebf7.json` | draft | `06-swallow-payment-error` |
+| `07-vacuous-test-agent-7a6c10d29b.json` | agent | `07-vacuous-test` |
+| `07-vacuous-test-baseline-d7d373bb61.json` | baseline | `07-vacuous-test` |
+| `07-vacuous-test-draft-915bb04592.json` | draft | `07-vacuous-test` |
+| `08-qty-zero-agent-22f280a812.json` | agent | `08-qty-zero` |
+| `08-qty-zero-baseline-39d02a66e6.json` | baseline | `08-qty-zero` |
+| `08-qty-zero-draft-199ad4935b.json` | draft | `08-qty-zero` |
+| `09-path-escape-agent-c840762767.json` | agent | `09-path-escape` |
+| `09-path-escape-baseline-0c474d8e99.json` | baseline | `09-path-escape` |
+| `09-path-escape-draft-d110533d49.json` | draft | `09-path-escape` |
+| `10-signature-drift-agent-c8e9f85ac4.json` | agent | `10-signature-drift` |
+| `10-signature-drift-baseline-c34b3f0b81.json` | baseline | `10-signature-drift` |
+| `10-signature-drift-draft-99421a3f5a.json` | draft | `10-signature-drift` |
+| `11-idempotency-broken-agent-6bc9ba9cbd.json` | agent | `11-idempotency-broken` |
+| `11-idempotency-broken-baseline-adae68b771.json` | baseline | `11-idempotency-broken` |
+| `11-idempotency-broken-draft-ca228709e0.json` | draft | `11-idempotency-broken` |
+| `12-sum-then-round-agent-4b9dcda12c.json` | agent | `12-sum-then-round` |
+| `12-sum-then-round-baseline-2a816907c8.json` | baseline | `12-sum-then-round` |
+| `12-sum-then-round-draft-c92cac8347.json` | draft | `12-sum-then-round` |
