@@ -25,7 +25,11 @@ uv run mergecite report --out results/latest
 
 ## 3. Solution video, up to 5 minutes
 
-Record from `video/SHOTLIST.md`. Camera commands: `bash scripts/demo.sh`.
+Recorded submission: `video/mergecite-demo.mov` (3:04).
+
+Recording materials: `video/SHOTLIST.md` and `video/NARRATION.md`. Camera commands:
+`bash scripts/demo_offline.sh` for the reproducible evidence replay or
+`bash scripts/demo.sh` for live API calls.
 
 ## 4. Agent trajectories
 
