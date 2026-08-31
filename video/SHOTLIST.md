@@ -1,6 +1,8 @@
 # Video shot list (≤ 5:00)
 
-Record terminal + this repo. Do not show `.env`. Use `scripts/demo.sh` or the commands below.
+Record terminal + this repo. Do not show `.env`. Use `scripts/demo_offline.sh` for a
+fast replay of the committed evaluation evidence, or `scripts/demo.sh` for live API calls.
+Read `video/NARRATION.md` for the recording-safe offline flow.
 
 | Time | On screen | Say |
 |---|---|---|
